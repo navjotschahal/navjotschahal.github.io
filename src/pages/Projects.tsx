@@ -1,74 +1,107 @@
-import { Suspense, lazy } from 'react';
-import { ProjectType } from '../types/project';
-import projectsRaw from '../data/projects.json';
+import { Suspense, lazy, useMemo } from 'react';
+import FilterBar from '../components/FilterBar';
+import { about, hasValue, projectStatusOrder, projects, statusClass, tagCounts } from '../data/content';
+import { useContentFilter } from '../hooks/useContentFilter';
+import type { ProjectType } from '../types/project';
 import { resolveUrl } from '../utils/resolveUrl';
 import './PageCommon.css';
 
 const MediaBlockComponent = lazy(() => import('../components/MediaBlock'));
 
-const projectsData = projectsRaw as ProjectType[];
-
-const statusColors: Record<string, string> = {
-  'Completed': '#4caf50',
-  'In Progress': '#ff9800',
-  'Archived': '#9e9e9e',
+const filterOptions = {
+  text: (p: ProjectType) => `${p.title} ${p.description} ${p.highlights.join(' ')}`,
+  tags: (p: ProjectType) => p.tags,
+  facet: (p: ProjectType) => p.status,
 };
 
+const statuses = projectStatusOrder.filter((s) => projects.some((p) => p.status === s));
+
 const ProjectsComponent: React.FC = () => {
+  const filter = useContentFilter(projects, filterOptions);
+  const tags = useMemo(() => tagCounts(projects, (p) => p.tags), []);
+
   return (
     <div className="page">
-      <h2 className="page-title">Projects</h2>
-      <p className="page-subtitle">A selection of personal and open-source projects.</p>
-      <div className="card-list">
-        {projectsData.map((item) => (
-          <div key={item.id} className="card">
-            {item.media && item.media.length > 0 && (
-              <Suspense fallback={<div className="media-skeleton" />}>
-                <MediaBlockComponent media={item.media} title={item.title} />
-              </Suspense>
-            )}
-            <div className="card-body">
-              <div className="card-header-row">
-                <h3 className="card-title">{item.title}</h3>
-                <span
-                  className="card-status"
-                  style={{ color: statusColors[item.status] || '#ccc' }}
-                >
-                  ● {item.status}
-                </span>
-              </div>
-              {item.badge && <span className="badge-highlight">{item.badge}</span>}
-              <p className="card-desc">{item.description}</p>
-              {item.highlights && item.highlights.length > 0 && (
-                <ul className="card-highlights">
-                  {item.highlights.map((h, i) => (
-                    <li key={i}>{h}</li>
-                  ))}
-                </ul>
+      <title>{`Projects · ${about.name}`}</title>
+      <header className="page-header">
+        <h1 className="page-title">Projects</h1>
+        <p className="page-subtitle">Robotics, hardware acceleration, ML and systems projects.</p>
+      </header>
+
+      <FilterBar
+        label="projects"
+        query={filter.query}
+        onQueryChange={filter.setQuery}
+        tags={tags}
+        activeTags={filter.activeTags}
+        onToggleTag={filter.toggleTag}
+        facets={statuses}
+        activeFacet={filter.facet}
+        onFacetChange={filter.setFacet}
+        resultCount={filter.filtered.length}
+        totalCount={projects.length}
+        isFiltered={filter.isFiltered}
+        onClear={filter.clear}
+      />
+
+      {filter.filtered.length === 0 ? (
+        <p className="empty-state">No projects match these filters.</p>
+      ) : (
+        <div className="card-list">
+          {filter.filtered.map((item) => (
+            <article key={item.id} id={`project-${item.id}`} className="card">
+              {item.media.length > 0 && (
+                <Suspense fallback={<div className="media-skeleton" />}>
+                  <MediaBlockComponent media={item.media} title={item.title} />
+                </Suspense>
               )}
-              <div className="tag-list">
-                {item.tags.map((tag) => (
-                  <span key={tag} className="tag">{tag}</span>
-                ))}
+              <div className="card-body">
+                <div className="card-header-row">
+                  <h2 className="card-title">{item.title}</h2>
+                  <span className={`card-status ${statusClass(item.status)}`}>
+                    {item.status} · {item.year}
+                  </span>
+                </div>
+                {item.badge && <span className="badge-highlight">{item.badge}</span>}
+                <p className="card-desc">{item.description}</p>
+                {item.highlights.length > 0 && (
+                  <ul className="card-highlights">
+                    {item.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                )}
+                <div className="tag-list">
+                  {item.tags.map((tag) => (
+                    <span key={tag} className="tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="card-links">
+                  {hasValue(item.githubUrl) && (
+                    <a href={resolveUrl(item.githubUrl)} target="_blank" rel="noopener noreferrer" className="link-btn">
+                      💻 GitHub
+                    </a>
+                  )}
+                  {hasValue(item.liveUrl) && (
+                    <a href={resolveUrl(item.liveUrl)} target="_blank" rel="noopener noreferrer" className="link-btn">
+                      🌐 Live
+                    </a>
+                  )}
+                  {hasValue(item.reportUrl) && (
+                    <a href={resolveUrl(item.reportUrl)} target="_blank" rel="noopener noreferrer" className="link-btn">
+                      📄 Report
+                    </a>
+                  )}
+                </div>
               </div>
-              <div className="card-links">
-                {item.githubUrl && item.githubUrl !== '#' && (
-                  <a href={resolveUrl(item.githubUrl)} target="_blank" rel="noopener noreferrer" className="link-btn">💻 GitHub</a>
-                )}
-                {item.liveUrl && item.liveUrl !== '#' && (
-                  <a href={resolveUrl(item.liveUrl)} target="_blank" rel="noopener noreferrer" className="link-btn">🌐 Live</a>
-                )}
-                {item.reportUrl && item.reportUrl !== '#' && (
-                  <a href={resolveUrl(item.reportUrl)} target="_blank" rel="noopener noreferrer" className="link-btn">📄 Report</a>
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
-}
-
+};
 
 export default ProjectsComponent;

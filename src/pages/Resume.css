@@ -9,9 +9,10 @@
   align-items: center;
   gap: 1.5rem;
   padding: 1.75rem 2rem;
-  background: linear-gradient(135deg, #1a3a4a, #0f2030);
-  border: 1px solid #2a4a5a;
-  border-radius: 12px;
+  background: var(--feature-gradient);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
 }
 
 .resume-icon {
@@ -19,16 +20,15 @@
   flex-shrink: 0;
 }
 
-.resume-download-card h3 {
+.resume-download-card h2 {
   font-size: 1.2rem;
-  color: #f0f0f0;
   margin: 0 0 0.3rem;
 }
 
 .resume-download-card p {
-  font-size: 0.9rem;
-  color: #999;
-  margin: 0 0 0.75rem;
+  font-size: 0.92rem;
+  color: var(--text-subtle);
+  margin: 0 0 0.9rem;
 }
 
 .resume-download-actions {
@@ -37,92 +37,52 @@
   gap: 0.85rem;
 }
 
-.resume-toggle-group {
-  display: inline-flex;
-  gap: 0.5rem;
-  padding: 0.3rem;
-  background: #101820;
-  border: 1px solid #243848;
-  border-radius: 999px;
-  width: fit-content;
-}
-
-.resume-toggle-button {
-  border: 0;
-  border-radius: 999px;
-  padding: 0.55rem 0.95rem;
-  background: transparent;
-  color: #a8b4be;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
-}
-
-.resume-toggle-button:hover {
-  color: #f4f8fb;
-}
-
-.resume-toggle-button.active {
-  background: #7ee8fa;
-  color: #0a0a0a;
-}
-
-.resume-toggle-button:focus-visible,
-.btn-resume-dl:focus-visible {
-  outline: 2px solid #7ee8fa;
-  outline-offset: 2px;
-}
-
-.btn-resume-dl {
-  display: inline-block;
-  padding: 0.5rem 1.2rem;
-  background: #7ee8fa;
-  color: #0a0a0a;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.9rem;
-  transition: background 0.2s;
-}
-
-.btn-resume-dl:hover {
-  background: #5cc8dc;
+.resume-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
 
 .skill-group {
-  background: #141414;
-  border: 1px solid #222;
-  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 1rem;
 }
 
-.skill-group h4 {
-  font-size: 0.85rem;
+.skill-group h3 {
+  font-size: 0.82rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #7ee8fa;
+  letter-spacing: 0.08em;
+  color: var(--accent);
   margin: 0 0 0.75rem;
 }
 
+.skill-group .tag-list {
+  margin-bottom: 0;
+}
+
 .edu-institution {
-  color: #7ee8fa;
+  color: var(--accent);
   margin: 0.25rem 0 0;
   font-size: 0.95rem;
 }
 
+.edu-card {
+  margin-top: 0.75rem;
+}
+
 .resume-section-heading {
-  font-size: 1.1rem;
-  color: #e0e0e0;
-  margin: 1.5rem 0 0.75rem;
-  border-bottom: 1px solid #222;
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.9rem;
+  border-bottom: 1px solid var(--border);
   padding-bottom: 0.4rem;
 }
 
@@ -134,18 +94,25 @@
 
 .resource-item {
   display: block;
-  padding: 0.6rem 1rem;
-  background: #141414;
-  border: 1px solid #222;
-  border-radius: 6px;
-  color: #ccc;
-  text-decoration: none;
-  font-size: 0.9rem;
+  padding: 0.65rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.92rem;
   transition: background 0.2s, border-color 0.2s;
 }
 
 .resource-item:hover {
-  background: #1a3a4a;
-  border-color: #7ee8fa44;
-  color: #7ee8fa;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .resume-download-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.4rem;
+  }
 }

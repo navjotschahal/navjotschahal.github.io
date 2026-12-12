@@ -1,57 +1,74 @@
 import { useState } from 'react';
-import aboutData from '../data/about.json';
+import { DownloadIcon, PrintIcon } from '../components/Icons';
+import { about, hasValue } from '../data/content';
+import { resolveUrl } from '../utils/resolveUrl';
 import './PageCommon.css';
 import './Resume.css';
-import { resolveUrl } from '../utils/resolveUrl';
 
 const ResumeComponent: React.FC = () => {
   const [resumeMode, setResumeMode] = useState<'short' | 'comprehensive'>('short');
 
-  const isComprehensive = resumeMode === 'comprehensive';
-  const resumeUrl = resolveUrl(
-    isComprehensive ? aboutData.comprehensiveResumeUrl ?? aboutData.resumeUrl : aboutData.resumeUrl,
-  );
-  const resumeLabel = isComprehensive ? 'Download Comprehensive Resume' : 'Download Short Resume';
+  // The toggle only appears when a second, comprehensive PDF is configured.
+  const hasComprehensive = hasValue(about.comprehensiveResumeUrl);
+  const isComprehensive = hasComprehensive && resumeMode === 'comprehensive';
+  const resumeUrl = resolveUrl(isComprehensive ? about.comprehensiveResumeUrl : about.resumeUrl);
+  const resumeLabel = isComprehensive ? 'Download comprehensive resume' : 'Download resume (PDF)';
 
   return (
     <div className="page">
-      <h2 className="page-title">Resume</h2>
-      <p className="page-subtitle">My digital resume and downloadable resources.</p>
+      <title>{`Resume · ${about.name}`}</title>
+      <header className="page-header">
+        <h1 className="page-title">Resume</h1>
+        <p className="page-subtitle">Skills, education and a downloadable PDF. This page also prints as a one-page CV.</p>
+      </header>
 
       <div className="resume-section">
-        <div className="resume-download-card">
-          <div className="resume-icon">📄</div>
+        <div className="resume-download-card no-print">
+          <div className="resume-icon" aria-hidden="true">📄</div>
           <div>
-            <h3>Download Resume</h3>
-            <p>Start with the short resume, or switch to the comprehensive PDF when needed.</p>
+            <h2>Download resume</h2>
+            <p>
+              {hasComprehensive
+                ? 'Start with the short resume, or switch to the comprehensive PDF when needed.'
+                : 'The latest version of my resume as a PDF.'}
+            </p>
             <div className="resume-download-actions">
-              <div className="resume-toggle-group" role="group" aria-label="Resume format toggle">
-                <button
-                  type="button"
-                  className={`resume-toggle-button ${!isComprehensive ? 'active' : ''}`}
-                  aria-pressed={!isComprehensive}
-                  onClick={() => setResumeMode('short')}
-                >
-                  Short Resume
-                </button>
-                <button
-                  type="button"
-                  className={`resume-toggle-button ${isComprehensive ? 'active' : ''}`}
-                  aria-pressed={isComprehensive}
-                  onClick={() => setResumeMode('comprehensive')}
-                >
-                  Comprehensive Resume
+              {hasComprehensive && (
+                <div className="resume-toggle-group" role="group" aria-label="Resume format">
+                  <button
+                    type="button"
+                    className={`resume-toggle-button ${!isComprehensive ? 'active' : ''}`}
+                    aria-pressed={!isComprehensive}
+                    onClick={() => setResumeMode('short')}
+                  >
+                    Short
+                  </button>
+                  <button
+                    type="button"
+                    className={`resume-toggle-button ${isComprehensive ? 'active' : ''}`}
+                    aria-pressed={isComprehensive}
+                    onClick={() => setResumeMode('comprehensive')}
+                  >
+                    Comprehensive
+                  </button>
+                </div>
+              )}
+              <div className="resume-buttons">
+                {hasValue(about.resumeUrl) && (
+                  <a href={resumeUrl} className="btn-primary" download>
+                    <DownloadIcon size={17} /> {resumeLabel}
+                  </a>
+                )}
+                <button type="button" className="btn-secondary" onClick={() => window.print()}>
+                  <PrintIcon size={17} /> Print / Save as PDF
                 </button>
               </div>
-              <a href={resumeUrl} className="btn-resume-dl" download>
-                ⬇ {resumeLabel}
-              </a>
             </div>
           </div>
         </div>
 
         <div className="resume-preview">
-          <h3>Skills</h3>
+          <h2 className="resume-section-heading">Skills</h2>
           <div className="skills-grid">
             {[
               { category: 'Languages', items: ['C', 'C++', 'CUDA', 'Python', 'Bash', 'Scala', 'Java', 'MATLAB', 'SystemVerilog'] },
@@ -61,7 +78,7 @@ const ResumeComponent: React.FC = () => {
               { category: 'Concepts', items: ['Deep Neural Networks', 'Image Processing', 'Physics Simulation', 'Thread/Process/Memory Sync', 'Optimization', 'Cloud (Azure, AWS, Docker)'] },
             ].map((group) => (
               <div key={group.category} className="skill-group">
-                <h4>{group.category}</h4>
+                <h3>{group.category}</h3>
                 <div className="tag-list">
                   {group.items.map((item) => (
                     <span key={item} className="tag">{item}</span>
@@ -71,12 +88,12 @@ const ResumeComponent: React.FC = () => {
             ))}
           </div>
 
-          <h3 className="resume-section-heading">Education</h3>
+          <h2 className="resume-section-heading">Education</h2>
           <div className="card">
             <div className="card-body">
               <div className="card-header-row">
                 <div>
-                  <h4 className="card-title">Master of Science — Electrical Engineering (SEAS)</h4>
+                  <h3 className="card-title">Master of Science — Electrical Engineering (SEAS)</h3>
                   <p className="edu-institution">University of Pennsylvania, Philadelphia, PA, USA</p>
                 </div>
                 <span className="card-year">2024 – Jun 2026</span>
@@ -84,11 +101,11 @@ const ResumeComponent: React.FC = () => {
               <p className="card-desc">GPA: 3.49 / 4.0 · Focus: Robotics, Autonomous Systems, Machine Learning, Deep Neural Networks, Quantum Algorithms, FPGA & Embedded Systems.</p>
             </div>
           </div>
-          <div className="card" style={{ marginTop: '0.75rem' }}>
+          <div className="card edu-card">
             <div className="card-body">
               <div className="card-header-row">
                 <div>
-                  <h4 className="card-title">Bachelor of Technology — Electronics &amp; Communications Engineering</h4>
+                  <h3 className="card-title">Bachelor of Technology — Electronics &amp; Communications Engineering</h3>
                   <p className="edu-institution">Kurukshetra University, Kurukshetra, India</p>
                 </div>
                 <span className="card-year">Jun 2019</span>
@@ -97,7 +114,7 @@ const ResumeComponent: React.FC = () => {
             </div>
           </div>
 
-          <h3 className="resume-section-heading">Certifications &amp; Resources</h3>
+          <h2 className="resume-section-heading">Certifications &amp; Resources</h2>
           <div className="resources-list">
             {[
               { name: 'Effective Scala — EPFL (Coursera)', url: 'https://github.com/navjotschahal/scala-json-coder' },

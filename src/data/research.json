@@ -43,16 +43,29 @@
         "url": "assets/media/proprioception_cpf/belief_heat_diffusion.mp4",
         "poster": "assets/media/proprioception_cpf/belief_heat_diffusion_poster.jpg"
       },
-      {"type":"youtube", "url": "https://youtu.be/BeQFIN6_Y1I?si=nqQKanKnWn-d-lZY" },
-      {"type":"youtube", "url": "https://youtu.be/tQR_GjnA_Vs" },
-      {"type":"youtube", "url": "https://youtu.be/QNEUcPARFws?si=ToC2BdqC48G8iWty" },
       {
-        "type": "video",
-        "url": "assets/media/proprioception_cpf/the_first_touch.MOV"
+        "type": "youtube",
+        "url": "https://youtu.be/BeQFIN6_Y1I?si=nqQKanKnWn-d-lZY"
+      },
+      {
+        "type": "youtube",
+        "url": "https://youtu.be/tQR_GjnA_Vs"
+      },
+      {
+        "type": "youtube",
+        "url": "https://youtu.be/QNEUcPARFws?si=ToC2BdqC48G8iWty"
       },
       {
         "type": "video",
-        "url": "assets/media/proprioception_cpf/me_experimenting _with_franka.MOV"
+        "url": "assets/media/proprioception_cpf/the_first_touch.mp4",
+        "original": "assets/media/proprioception_cpf/the_first_touch.MOV",
+        "poster": "assets/media/proprioception_cpf/the_first_touch_poster.jpg"
+      },
+      {
+        "type": "video",
+        "url": "assets/media/proprioception_cpf/me_experimenting_with_franka.mp4",
+        "original": "assets/media/proprioception_cpf/me_experimenting _with_franka.MOV",
+        "poster": "assets/media/proprioception_cpf/me_experimenting_with_franka_poster.jpg"
       }
     ]
   },

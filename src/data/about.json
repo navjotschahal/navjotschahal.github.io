@@ -8,9 +8,15 @@
   "phone": "-",
   "location": "Philadelphia, PA, USA",
   "resumeUrl": "assets/media/resume/resume_v2.pdf",
-  "comprehensiveResumeUrl": "assets/media/resume/resume_comprehensive.pdf",
-    "backgroundImage": "assets/media/quantum/cryogen_freezer_qhl_upenn.png",
-
+  "backgroundImage": "assets/media/quantum/cryogen_freezer_qhl_upenn.png",
+  "interests": [
+    "Robotics",
+    "Proprioception & Contact Sensing",
+    "Autonomous Systems",
+    "Heterogeneous Computing & FPGA",
+    "Machine Learning",
+    "Quantum Hardware"
+  ],
   "social": [
     {
       "platform": "GitHub",

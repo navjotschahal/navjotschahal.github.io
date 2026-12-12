@@ -1,48 +1,70 @@
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router';
+import Footer from './components/Footer';
 import NavbarComponent from './components/Navbar';
+import PersonSchema from './components/PersonSchema';
+import ScrollManager from './components/ScrollManager';
+import { about, hasValue } from './data/content';
 import HomeComponent from './pages/Home';
-import aboutData from './data/about.json';
 import { resolveUrl } from './utils/resolveUrl';
 import './App.css';
 
 // Route-level code splitting: keep the initial (Home) bundle small and load
-// heavier pages — and Swiper, which only the media pages use — on demand.
+// the other pages — and Swiper, which only the media blocks use — on demand.
 const ResearchComponent = lazy(() => import('./pages/Research'));
 const ProjectsComponent = lazy(() => import('./pages/Projects'));
 const ExperienceComponent = lazy(() => import('./pages/Experience'));
 const ResumeComponent = lazy(() => import('./pages/Resume'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const SearchDialog = lazy(() => import('./components/SearchDialog'));
 
-function isSafeUrl(url: string) {
-  try {
-    const parsed = new URL(url, window.location.href);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
+const background = hasValue(about.backgroundImage) ? resolveUrl(about.backgroundImage) : null;
+
+/** True while the user is typing somewhere, so "/" is a character, not a shortcut. */
+function isTyping(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+  );
 }
 
 const AppComponent: React.FC = () => {
-  const safeBackground = aboutData.backgroundImage && isSafeUrl(resolveUrl(aboutData.backgroundImage))
-    ? resolveUrl(aboutData.backgroundImage)
-    : null;
+  const [searchOpen, setSearchOpen] = useState(false);
+  const openSearch = useCallback(() => setSearchOpen(true), []);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
+
+  // ⌘K / Ctrl+K anywhere, or "/" when not typing, opens site search.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const commandK = event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey);
+      const slash = event.key === '/' && !isTyping(event.target);
+      if (commandK || slash) {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ScrollManager />
+      <PersonSchema />
       <div className="app-root">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         {/* Fixed background layer — avoids `background-attachment: fixed`,
             which repaints the whole background on every scroll frame. */}
-        {safeBackground && (
+        {background && (
           <>
-            <div
-              className="app-bg"
-              style={{ backgroundImage: `url(${safeBackground})` }}
-            />
+            <div className="app-bg" style={{ backgroundImage: `url("${background}")` }} />
             <div className="app-bg-overlay" />
           </>
         )}
-        <NavbarComponent />
-        <main>
+        <NavbarComponent onOpenSearch={openSearch} />
+        <main id="main-content" tabIndex={-1}>
           <Suspense fallback={<div className="route-fallback">Loading…</div>}>
             <Routes>
               <Route path="/" element={<HomeComponent />} />
@@ -50,12 +72,19 @@ const AppComponent: React.FC = () => {
               <Route path="/projects" element={<ProjectsComponent />} />
               <Route path="/experience" element={<ExperienceComponent />} />
               <Route path="/resume" element={<ResumeComponent />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </main>
+        <Footer />
       </div>
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <SearchDialog open={searchOpen} onClose={closeSearch} />
+        </Suspense>
+      )}
     </BrowserRouter>
   );
-}
+};
 
 export default AppComponent;

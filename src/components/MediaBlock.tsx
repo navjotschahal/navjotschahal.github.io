@@ -1,183 +1,168 @@
-import React, { useState, useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Thumbs, Autoplay } from 'swiper/modules';
+import { A11y, Autoplay, Keyboard, Navigation, Thumbs } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 
-// Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
 
-import { MediaItemType } from '../types/media';
+import type { MediaItemType } from '../types/media';
 import { resolveUrl } from '../utils/resolveUrl';
 import './MediaBlock.css';
 
 interface MediaBlockProps {
   media: MediaItemType[];
+  /** Title of the item the media belongs to; used for accessible labels. */
   title?: string;
 }
 
-const MediaBlockComponent: React.FC<MediaBlockProps> = ({ media }) => {
+/** Video id from youtu.be/…, youtube.com/watch?v=…, /embed/… or /shorts/… URLs. */
+function youTubeId(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.endsWith('youtu.be')) return parsed.pathname.slice(1) || null;
+    const v = parsed.searchParams.get('v');
+    if (v) return v;
+    const match = /\/(?:embed|shorts)\/([\w-]+)/.exec(parsed.pathname);
+    return match ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
+const prefersReducedMotion =
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const isPlayable = (item: MediaItemType | undefined) => item?.type === 'video' || item?.type === 'youtube';
+
+const MediaBlockComponent: React.FC<MediaBlockProps> = ({ media, title = 'Project' }) => {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
-  // Track which YouTube slides the user has activated (click-to-load, avoids
-  // loading a heavy YouTube iframe for every card on mount).
-  const [activatedYouTube, setActivatedYouTube] = useState<Record<number, boolean>>({});
-  const mainSwiperRef = useRef<SwiperType | null>(null);
+  // YouTube iframes load only when clicked (they are heavy); the poster is a
+  // plain thumbnail image until then.
+  const [activeYouTube, setActiveYouTube] = useState<number | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   if (!media || media.length === 0) {
     return null;
   }
 
-  // Helper to format URLs
-  const getUrl = (url: string) => {
-    // If it's a remote URL, return as-is for non-YouTube links
-    if (url.startsWith('http') || url.startsWith('//')) {
-      return url;
-    }
+  const total = media.length;
+  const label = (item: MediaItemType, index: number) =>
+    item.alt ?? `${title}: ${item.type === 'image' ? 'image' : 'video'} ${index + 1} of ${total}`;
 
-    // Otherwise resolve relative asset paths
-    return resolveUrl(`../${url}`);
+  // Autoplay only advances through images: it stops on videos so they are
+  // never skipped mid-play, and it is off entirely for reduced-motion users.
+  const syncAutoplay = (swiper: SwiperType) => {
+    if (prefersReducedMotion || isPlayable(media[swiper.realIndex])) swiper.autoplay?.stop();
+    else swiper.autoplay?.start();
   };
 
-  // Convert various YouTube URLs to an embeddable URL
-  const getYouTubeEmbed = (url: string) => {
-    try {
-      // Strip params and handle short links
-      if (url.includes('youtu.be/')) {
-        const id = url.split('youtu.be/')[1].split(/[?&]/)[0];
-        return `https://www.youtube.com/embed/${id}`;
-      }
-
-      // Full watch URL
-      if (url.includes('youtube.com/watch')) {
-        const params = new URL(url).searchParams;
-        const id = params.get('v');
-        if (id) return `https://www.youtube.com/embed/${id}`;
-      }
-
-      // Already an embed URL
-      if (url.includes('/embed/')) return url;
-    } catch (e) {
-      // Fall back to the original URL on parse errors
-      return url;
-    }
-
-    return url;
-  };
-
-  // Derive a lightweight YouTube thumbnail so we can defer the iframe.
-  const getYouTubeThumb = (url: string) => {
-    const embed = getYouTubeEmbed(url);
-    const id = embed.split('/embed/')[1]?.split(/[?&]/)[0];
-    return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
+  // Leaving a slide stops whatever it was playing (videos keep playing
+  // off-screen otherwise, and YouTube iframes keep their audio).
+  const stopPlayback = () => {
+    rootRef.current?.querySelectorAll('video').forEach((video) => video.pause());
+    setActiveYouTube(null);
   };
 
   return (
-    <div className="media-carousel-wrapper">
-      {/* ── MAIN VIEWER ── */}
+    <div className="media-carousel-wrapper" ref={rootRef} role="region" aria-label={`${title} media`}>
       <Swiper
-        style={{
-          '--swiper-navigation-color': '#fff',
-          '--swiper-pagination-color': '#fff',
-        } as React.CSSProperties}
-        modules={[Navigation, Thumbs, Autoplay]}
-        navigation={media.length > 1}
+        modules={[Navigation, Thumbs, Autoplay, A11y, Keyboard]}
+        navigation={total > 1}
+        keyboard={{ enabled: true, onlyInViewport: true }}
         thumbs={{ swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }}
-        autoplay={{ delay: 5000, disableOnInteraction: true }}
-        onSwiper={(s) => {
-          mainSwiperRef.current = s;
-          // Stop autoplay if initial slide is a video/youtube
-          const idx = s.realIndex ?? 0;
-          const current = media[idx];
-          if (current && (current.type === 'video' || current.type === 'youtube')) {
-            s.autoplay?.stop();
-          } else {
-            s.autoplay?.start();
-          }
+        autoplay={{ delay: 5000, disableOnInteraction: true, pauseOnMouseEnter: true }}
+        loop={total > 1}
+        onSwiper={syncAutoplay}
+        onSlideChange={(swiper) => {
+          stopPlayback();
+          syncAutoplay(swiper);
         }}
-        onSlideChange={() => {
-          const s = mainSwiperRef.current;
-          if (!s) return;
-          const idx = s.realIndex ?? 0;
-          const current = media[idx];
-          if (current && (current.type === 'video' || current.type === 'youtube')) {
-            s.autoplay?.stop();
-          } else {
-            s.autoplay?.start();
-          }
-        }}
-        loop={media.length > 1}
         className="main-swiper"
       >
-        {media.map((item, index) => (
-          <SwiperSlide key={index}>
-            <div className="media-content">
-              {item.type === 'image' && (
-                <>
-                  {/* 1. The Blurred Background (reuses the same decoded image) */}
-                  <img
-                    src={getUrl(item.url)}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                    className="media-image-blur"
-                  />
-                  {/* 2. The Main Foreground Image */}
-                  <img
-                    src={getUrl(item.url)}
-                    alt={`Media item ${index}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="media-image live-photo-effect"
-                  />
-                </>
-              )}
-              {item.type === 'youtube' && (
-                activatedYouTube[index] ? (
-                  <iframe
-                    src={`${getYouTubeEmbed(item.url)}?autoplay=1`}
-                    title={`YouTube video ${index}`}
-                    className="media-youtube"
-                    loading="lazy"
-                    allow="autoplay; encrypted-media; picture-in-picture"
-                    allowFullScreen
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    className="media-youtube-poster"
-                    onClick={() => setActivatedYouTube((s) => ({ ...s, [index]: true }))}
-                    aria-label="Play video"
-                    style={{ backgroundImage: `url(${getYouTubeThumb(item.url)})` }}
+        {media.map((item, index) => {
+          const id = item.type === 'youtube' ? youTubeId(item.url) : null;
+          return (
+            <SwiperSlide key={`${item.url}-${index}`}>
+              <div className="media-content">
+                {item.type === 'image' && (
+                  <>
+                    <img
+                      src={resolveUrl(item.url)}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      className="media-image-blur"
+                    />
+                    <img
+                      src={resolveUrl(item.url)}
+                      alt={label(item, index)}
+                      loading="lazy"
+                      decoding="async"
+                      className="media-image live-photo-effect"
+                    />
+                  </>
+                )}
+
+                {item.type === 'youtube' &&
+                  (id && activeYouTube === index ? (
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+                      title={label(item, index)}
+                      className="media-youtube"
+                      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                      allowFullScreen
+                    />
+                  ) : id ? (
+                    <button
+                      type="button"
+                      className="media-youtube-poster"
+                      onClick={() => setActiveYouTube(index)}
+                      aria-label={`Play ${label(item, index)}`}
+                      style={{ backgroundImage: `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)` }}
+                    >
+                      <span className="media-youtube-play" aria-hidden="true">
+                        ▶
+                      </span>
+                    </button>
+                  ) : (
+                    <a className="media-fallback" href={item.url} target="_blank" rel="noopener noreferrer">
+                      Watch on YouTube
+                    </a>
+                  ))}
+
+                {item.type === 'video' && (
+                  <video
+                    controls
+                    muted
+                    playsInline
+                    preload="none"
+                    poster={item.poster ? resolveUrl(item.poster) : undefined}
+                    className="media-video"
+                    aria-label={label(item, index)}
                   >
-                    <span className="media-youtube-play" aria-hidden="true">▶</span>
-                  </button>
-                )
-              )}
-              {item.type === 'video' && (
-                <video
-                  controls
-                  muted
-                  playsInline
-                  preload="none"
-                  poster={item.poster ? getUrl(item.poster) : undefined}
-                  className="media-video"
-                >
-                  <source
-                    src={getUrl(item.url)}
-                    type={item.url.toLowerCase().endsWith('.mov') ? 'video/quicktime' : 'video/mp4'}
-                  />
-                  Your browser does not support the video tag.
-                </video>
-              )}
-            </div>
-          </SwiperSlide>
-        ))}
+                    {/* The browser plays the first source it can decode and
+                        falls back to the next one if decoding fails. */}
+                    {item.original && <source src={resolveUrl(item.original)} type="video/quicktime" />}
+                    <source src={resolveUrl(item.url)} type={item.url.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4'} />
+                    <a href={resolveUrl(item.url)}>Download the video</a>
+                  </video>
+                )}
+
+                {item.type === 'pdf' && (
+                  <a className="media-fallback" href={resolveUrl(item.url)} target="_blank" rel="noopener noreferrer">
+                    Open PDF
+                  </a>
+                )}
+              </div>
+            </SwiperSlide>
+          );
+        })}
       </Swiper>
 
-      {/* ── THUMBNAILS STRIP (Only show if multiple items) ── */}
-      {media.length > 1 && (
+      {total > 1 && (
         <Swiper
           onSwiper={setThumbsSwiper}
           modules={[Thumbs]}
@@ -185,37 +170,31 @@ const MediaBlockComponent: React.FC<MediaBlockProps> = ({ media }) => {
           slidesPerView="auto"
           spaceBetween={8}
           className="thumbs-swiper"
+          aria-label={`${title} media thumbnails`}
         >
-          {media.map((item, index) => (
-            <SwiperSlide key={index} className="thumbnail-slide">
-              <div className="thumbnail-item">
-                {item.type === 'image' ? (
-                  <img
-                    src={getUrl(item.url)}
-                    alt={`Thumbnail ${index}`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : item.type === 'youtube' ? (
-                  <img
-                    src={getYouTubeThumb(item.url)}
-                    alt={`Thumbnail ${index}`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : item.type === 'video' && item.poster ? (
-                  <img
-                    src={getUrl(item.poster)}
-                    alt={`Thumbnail ${index}`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <div className="thumbnail-placeholder">{item.type}</div>
-                )}
-              </div>
-            </SwiperSlide>
-          ))}
+          {media.map((item, index) => {
+            const id = item.type === 'youtube' ? youTubeId(item.url) : null;
+            const thumb =
+              item.type === 'image'
+                ? resolveUrl(item.url)
+                : id
+                  ? `https://i.ytimg.com/vi/${id}/default.jpg`
+                  : item.poster
+                    ? resolveUrl(item.poster)
+                    : null;
+            return (
+              <SwiperSlide key={`${item.url}-thumb-${index}`} className="thumbnail-slide">
+                <div className="thumbnail-item">
+                  {thumb ? (
+                    <img src={thumb} alt={`Show ${label(item, index)}`} loading="lazy" decoding="async" />
+                  ) : (
+                    <div className="thumbnail-placeholder">{item.type}</div>
+                  )}
+                  {isPlayable(item) && <span className="thumbnail-play" aria-hidden="true">▶</span>}
+                </div>
+              </SwiperSlide>
+            );
+          })}
         </Swiper>
       )}
     </div>

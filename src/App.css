@@ -1,8 +1,8 @@
-/* App-level styles - global layout handled in index.css and page components */
-
 .app-root {
   position: relative;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Fixed, GPU-composited background layer. Replaces
@@ -21,19 +21,27 @@
 .app-bg-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 10, 10, 0.75);
+  background: var(--overlay);
   z-index: 0;
   pointer-events: none;
+  transition: background 0.2s ease;
 }
 
-.app-root > nav,
-.app-root > main {
+/* Content sits above the fixed background. The navbar is excluded: it keeps
+   its own `position: sticky; z-index: 100` from Navbar.css, so it stays
+   pinned and its mobile menu opens above the page. */
+.app-root > main,
+.app-root > footer {
   position: relative;
   z-index: 1;
+}
+
+.app-root > main {
+  flex: 1;
 }
 
 .route-fallback {
   padding: 3rem 1rem;
   text-align: center;
-  color: #aaa;
+  color: var(--text-subtle);
 }
