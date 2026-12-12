@@ -32,3 +32,9 @@
   color: var(--text-faint);
   font-size: 0.8rem;
 }
+
+.footer-credit {
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  font-style: italic;
+}

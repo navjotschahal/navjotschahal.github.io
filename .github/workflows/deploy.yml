@@ -24,6 +24,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Responsive image variants are generated, not committed. Reuse them
+      # between runs unless the media or the generator changed.
+      - name: Cache image variants
+        uses: actions/cache@v4
+        with:
+          path: public/assets/media-variants
+          key: media-variants-${{ hashFiles('public/assets/media/**', 'scripts/media-variants.mjs') }}
+          restore-keys: media-variants-
+
       - name: Build
         run: npm run build
 

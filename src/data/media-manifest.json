@@ -1,0 +1,590 @@
+{
+  "assets/media/LOW_LIGHT_IMAGE_ENHANCEMENT/BATMAN_ENHANCED.png": {
+    "hash": "79c78bf0714ed570",
+    "width": 1400,
+    "height": 566,
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoYAAoAPu1mqk4ppaOiMAgBMB2JaQAAW4PdVk1t2RswAAD+TeGkiYuHVCDGImCJ+dD1iux47GL/OUxVkrKp8HpK8Iet17G1zI3WbH/H9FaLgzdofCWJg4rm9iNri3mhAAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/79c78bf0714ed570-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/79c78bf0714ed570-960.webp"
+      }
+    ],
+    "size": 429633,
+    "mtimeMs": 1777314322250
+  },
+  "assets/media/dnn_Acceleration/results_dnn_acc.png": {
+    "hash": "eaf57d0f3a99fb5b",
+    "width": 1684,
+    "height": 976,
+    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JaQAAetGzzrLAAP7waPIbzR4ng0gQ58cHp2u1YjtfeBWNPQRwyD29pZkwUAAA",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/eaf57d0f3a99fb5b-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/eaf57d0f3a99fb5b-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/eaf57d0f3a99fb5b-1600.webp"
+      }
+    ],
+    "size": 427794,
+    "mtimeMs": 1777314079900
+  },
+  "assets/media/ese5320socFPGA/ese5320_board_soc_fpga.png": {
+    "hash": "4b511d4fff5cefc6",
+    "width": 4032,
+    "height": 3024,
+    "lqip": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADwBQCdASoYABIAPu1srFEppaQiqAqpMB2JYgCsIQpDgbTcf33sDgJ+8LNbi2U6rPFljYpZsw++QAD+zEpxW+XqZf9FBy+d3Nc5g1vH416lMmk8iTA8ra2xlSP9umNSZYHmuluQ54ivvS6T7hGqMhBKGzRpPmKbXkL2EftV/TKRtAtHl6q8U2GR+aAIetCDg4W+kH1PQC0pHQHxgl4Mlb03l0X4tlv3FBJ1Cd0jYRJ5lWMzdJjXrSxcEITHUQrsgOGMYcPkA6pvyNnjPMB9cz8twMnwplo9XZsNLomhKVAf+c8AAAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/4b511d4fff5cefc6-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/4b511d4fff5cefc6-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/4b511d4fff5cefc6-1600.webp"
+      },
+      {
+        "w": 2560,
+        "src": "assets/media-variants/4b511d4fff5cefc6-2560.webp"
+      }
+    ],
+    "size": 13476730,
+    "mtimeMs": 1773082508210
+  },
+  "assets/media/ese5320socFPGA/ese5320_project_group.png": {
+    "hash": "3dcf4352cae68d49",
+    "width": 4284,
+    "height": 5712,
+    "lqip": "data:image/webp;base64,UklGRjABAABXRUJQVlA4ICQBAABwBgCdASoYACAAPu1sq1EppaOiqAqpMB2JbACxHs876BnjAVTGd34NWzd/JvR1sla4XyZnhI+ls87GWgAAyVd46hM8eC72szHnUIFwDmXa+0Bm5wKinRbt60KZ6I+IZjP38fpB+MPmA2aeAq9JR3RydLnstxV21GM+mbQcyEGHBd4LnfTNJL4Ma2Y5clgnkNfq3PJjKUD/WN7TL4dBYKln3XfltfxWMDnhYIozOKWyiMBgED53goA5rXGX9Jv0smJGhLZBcxH37QE73qOBCDC16QZAMOx4GHFpknM0AO0a6oKItPwW/ZhDM03Ul9iSFk65HmO5iVZo5Fh4Humc5BjMuAMU5l8uTXCC2FGtLagdO6JI9k3zAO+a570To5Vpi+m3kAAA",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/3dcf4352cae68d49-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/3dcf4352cae68d49-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/3dcf4352cae68d49-1600.webp"
+      },
+      {
+        "w": 2560,
+        "src": "assets/media-variants/3dcf4352cae68d49-2560.webp"
+      }
+    ],
+    "size": 26090858,
+    "mtimeMs": 1773082509740
+  },
+  "assets/media/ese5320socFPGA/setup_pc_soc.png": {
+    "hash": "b1b0c9ae652c791c",
+    "width": 4032,
+    "height": 3024,
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBQCdASoYABIAPu1sq1EppaOiqAqpMB2JYwCdM0LBWtRTmz+fnlcHznGKMcyd9432AAD+fgiF9iSX3+ZTdePmR6+nYEpD/bZm6prz+os0R5aRi5vkmV9ZOh721ejVmknAADPxBFmzgpQ7ECb0KGcX/SMvIQDGyJAE8qGdjLSn4jTOSnqVs5KUcK8+HxVmW2EaB2nX7545K4I4Uhi8V8IrUxsOCIAA",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/b1b0c9ae652c791c-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/b1b0c9ae652c791c-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/b1b0c9ae652c791c-1600.webp"
+      },
+      {
+        "w": 2560,
+        "src": "assets/media-variants/b1b0c9ae652c791c-2560.webp"
+      }
+    ],
+    "size": 15785936,
+    "mtimeMs": 1773082510620
+  },
+  "assets/media/ese5320socFPGA/soloImage_soc_proj.png": {
+    "hash": "061646d7de479746",
+    "width": 4284,
+    "height": 5712,
+    "lqip": "data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAACwBgCdASoYACAAPu1urlKppiQiqAgBMB2JYgCdM49UAd05pDkLY21z4o86EfVntqG9VfrEM6e5qCo4nMV0gAD+36gnM049rQ0wQIluiXWiEj0OQYHHCoJuruHMgrkOq0pJcbrkbNTcHF5gTfotN9g1/0uGfpmFEAPw9geFyxtWidR/VSHw1x6xk1VnnBsszV0esfYuLM1uHffw6CoEB31INlm6PxjXK2ZNy226i6TJo44wDbyJdR45VurWfrmvS3B8k7QqN1lfJv3moTQop5Z7t7lJdpIYUolVSsw4vBTfeUfuhxRQnjGapvoxQntVuIhGJ/ZiKVG8MoAA",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/061646d7de479746-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/061646d7de479746-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/061646d7de479746-1600.webp"
+      },
+      {
+        "w": 2560,
+        "src": "assets/media-variants/061646d7de479746-2560.webp"
+      }
+    ],
+    "size": 25083067,
+    "mtimeMs": 1773082511640
+  },
+  "assets/media/f1TenthRoboRacers/f1_duo.png": {
+    "hash": "2ddce99170bb5c21",
+    "width": 5712,
+    "height": 4284,
+    "lqip": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADwBQCdASoYABIAPu1qrlCppaQiqAqpMB2JagCxH0MOArgJWA3qj4kl592kvyd0lOMWpuMa6AipxADhNrio8e9Zbfz0bl97Uwm5eVaF3gy/TSm17pc+MZH6VLpXy8UDnBQttPxAdVNtDRMKeB1XnvVXqiYdH+1W3cG6YY8IbPm1+uK9X5qY1DHiH/QgOrRQzL+VjVpS0KaJz9z1oKfdh2akyTE+zf4DzLw3b3uf4ynhaJ8PDEHPwCF31n6SlqA0wOSWPzYX8Cv3x8rGR/E2ZNBlLBSCEFA/Pr8QJABV6p7JffyAAAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/2ddce99170bb5c21-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/2ddce99170bb5c21-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/2ddce99170bb5c21-1600.webp"
+      },
+      {
+        "w": 2560,
+        "src": "assets/media-variants/2ddce99170bb5c21-2560.webp"
+      }
+    ],
+    "size": 26966833,
+    "mtimeMs": 1777313842300
+  },
+  "assets/media/f1TenthRoboRacers/f1_group.png": {
+    "hash": "d8c7b6691c6a0d58",
+    "width": 4032,
+    "height": 3024,
+    "lqip": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAACQBQCdASoYABIAPu1sq1EppaOiqAqpMB2JQBfrF/wZgVz+dATTweGUhSETxGOaeY7vC0KhMAD+6ac6HStJMnoN1aGpDG3O1mdttCAR2hjMkQKKgDnuKSggZcEj5wY3CnzSo6Z3783RT0OnGYQTXmSxjWe4LFwLPU7Sm+8WA2a7VAtigFZSxnPd4CbPaRvRO988peo01cl0sjlHq3zA9kVwTYC11wZo8FLgJ8eMkMCBSl1MWMqKTg02g6uPVAjlAv5UOSqdsYk0eJmFjy37l/mi3h279/Q7vPr9Gq4p4jmqw4Bgs3Ih3lePgAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/d8c7b6691c6a0d58-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/d8c7b6691c6a0d58-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/d8c7b6691c6a0d58-1600.webp"
+      },
+      {
+        "w": 2560,
+        "src": "assets/media-variants/d8c7b6691c6a0d58-2560.webp"
+      }
+    ],
+    "size": 14866880,
+    "mtimeMs": 1777313843080
+  },
+  "assets/media/f1TenthRoboRacers/f1_team.png": {
+    "hash": "31733b07bc7211d3",
+    "width": 5712,
+    "height": 4284,
+    "lqip": "data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAAAQBgCdASoYABIAPu1sqlEppaOiqAqpMB2JagCdMoM3/YAegAPRoOXCAxAXFYsV+pqD1fVPuByR7IAA4ZU3yg8srVXKukZEF2Tsflgu0bPSojKXM7SeHpqZ4OM4qg22ZgWFTPmwP0zjugKTi/VZ19GOA468VFlU8POFN2eQ+mHL6ypHTKucFzC4FndhGaoe70eQK+leV3Q4kvsfhDivFpFc223gqQsZKk3NSf6sRWN2/OXAcjXI4td4oNus3FXGWVvzdvaThzdxw+vs7cHn/Tl/rEhleXCVwnn/TyAF27LEBfx5AC7dWc9eG36fxzuGhss2IYtpw0U3h/onzDlN3pgA",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/31733b07bc7211d3-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/31733b07bc7211d3-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/31733b07bc7211d3-1600.webp"
+      },
+      {
+        "w": 2560,
+        "src": "assets/media-variants/31733b07bc7211d3-2560.webp"
+      }
+    ],
+    "size": 24330385,
+    "mtimeMs": 1777313844440
+  },
+  "assets/media/f1TenthRoboRacers/outdoor_sunlight_practice_poster.jpg": {
+    "hash": "f17264f89454f61e",
+    "width": 1080,
+    "height": 1920,
+    "lqip": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAABQBgCdASoYACsAPuFWpU2opKOmOrZoARAcCWQAt+tY/1PqYSR9KzK2wcWOrh3YVFJHAdE7JLdPOV1zAAD+1cX5LKFZN0qXjlDqb8dMrOuVtRPE29GIzZX5p/kcgd3NX7/WB5cAoJC7f7ExDoQkE3cwO1ikB2q67tiq4yFPN6XR7rtvI1n4bRId9BxRDikZXzZN/O25T9HtbWmnnzODxnlDHRnwWoyD5s+lwNp2NwGijeV92hH9yShO/4KT55CdqoCGM4UoF6UDszPvA/EJDYk4+0kK50qSTJmEpEQhv+XkzUKpFqymMNOSuDGDZ7mChkY8M6z0Vm7KpzHqkV7yCSGz/ZFyr6+qDCjOAHaaV+fqYRSnCJIAAA==",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/f17264f89454f61e-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/f17264f89454f61e-960.webp"
+      }
+    ],
+    "size": 441736,
+    "mtimeMs": 1797072677850
+  },
+  "assets/media/proprioception_cpf/belief_heat_diffusion_poster.jpg": {
+    "hash": "e59c3a2590c7ec1a",
+    "width": 1010,
+    "height": 504,
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoYAAwAPu1kqk4ppaQiMAgBMB2JZQC+SCHh0XdVUD9klAAA/u/ParAX54pPPirab3UccWpeNapKp2CYhFwGWOfEcc/0t6qtfScXgrybubO2iURXOQAAAA==",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/e59c3a2590c7ec1a-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/e59c3a2590c7ec1a-960.webp"
+      }
+    ],
+    "size": 29278,
+    "mtimeMs": 1795467380060
+  },
+  "assets/media/proprioception_cpf/franka_bimanual_pick_place_catch_poster.jpg": {
+    "hash": "24d33a021ad6ea65",
+    "width": 1280,
+    "height": 832,
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwBACdASoYABAAPu1iqk2ppaQiMAgBMB2JaACdMoMYJn/AYuHI6kY2dAbMAAD+2h0OCv0jKcGPsemmWg9ao8OTUUZ2vePzA19BJr5Ingo6yPlckBdQK/ZkAAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/24d33a021ad6ea65-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/24d33a021ad6ea65-960.webp"
+      }
+    ],
+    "size": 162587,
+    "mtimeMs": 1795467380290
+  },
+  "assets/media/proprioception_cpf/franka_two_contact_localization_poster.jpg": {
+    "hash": "c20908a1a5dbc530",
+    "width": 1280,
+    "height": 360,
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoYAAcAPu1kqU2ppaOiMAgBMB2JZwDMHYv0iNfQQT3a2fuAAM1o0Pmu13HvYU5FF1Eb7O/PqfDS6Gp5/ttKutIngBwnNnWLnvyXRbudvwl8BeNm03KPgPX9a5cXnyxjoQAAAA==",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/c20908a1a5dbc530-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/c20908a1a5dbc530-960.webp"
+      }
+    ],
+    "size": 70238,
+    "mtimeMs": 1795467380490
+  },
+  "assets/media/proprioception_cpf/me_experimenting_with_franka_poster.jpg": {
+    "hash": "dee6dd236d05d02e",
+    "width": 1920,
+    "height": 1080,
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JZQAAT91NPqiKze8kxsgAAP3N8BvQOvqrOa7w8F/ih6l21xqfa4qyd97Ush0oBiCMoSB1xf4zaNXT0Ex+rfcN+8fDI69lrKzXtpEkZQ9AWUAH2n9RcJVxy06jNkum/mrtVguXRTrcr4oRtsNuzqrOLe+f54CDQAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/dee6dd236d05d02e-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/dee6dd236d05d02e-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/dee6dd236d05d02e-1600.webp"
+      }
+    ],
+    "size": 205624,
+    "mtimeMs": 1797072657390
+  },
+  "assets/media/proprioception_cpf/openarm_bimanual_box_grasp_poster.jpg": {
+    "hash": "a84470d7d426ac4f",
+    "width": 1280,
+    "height": 412,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoYAAgAPu1mqk4ppaOiMAgBMB2JQBOmUGYwCSmWrDXrrEcJgiAA/qFEpOVzjqgsbL/6kx0zsv8JbnYglC3jjBl8uesDRzs9YajLmaaRygCPFVw686v/S6NJoOf50YKjWAtiMd/xgAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/a84470d7d426ac4f-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/a84470d7d426ac4f-960.webp"
+      }
+    ],
+    "size": 67030,
+    "mtimeMs": 1795467380630
+  },
+  "assets/media/proprioception_cpf/the_first_touch_poster.jpg": {
+    "hash": "a12df5981b5bcc20",
+    "width": 1920,
+    "height": 1080,
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZwAD5hoEmOcCixO++bti4UQvDgAA/ueImOG/abDa/Lhpbeyqvef/jkIeBk5r6DX41uQYQ4dd5xQrMEIhgNmDUVRV/XagiUG5XvMSVwIvwXhcZZ+yv+8oRblfgJ5S2w62yd+1w5RSl7y+9vf7TdhRJqybfEgmWkpfQm0fQpbMTS73ffh0145q/GqAJAAA",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/a12df5981b5bcc20-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/a12df5981b5bcc20-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/a12df5981b5bcc20-1600.webp"
+      }
+    ],
+    "size": 84537,
+    "mtimeMs": 1797072633260
+  },
+  "assets/media/quantum/cryogen_freezer_qhl_upenn.png": {
+    "hash": "22e33fe5ce979518",
+    "width": 5712,
+    "height": 4284,
+    "lqip": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAAAwBQCdASoYABIAPu1srFEppaQiqAqpMB2JQBBTEtgvvojZgn+lrSzZAZNJg6E3wtzlYAD+79h3NJMhdaUdhLxQafDv+eecLbaaVLMtskvtnB4Ic7I5iMf1HnpITv6OcQHjzlCvWmkgaDxU6kLfAiVe6kyHUzssyR5zizxgG9TypT/Q9WbaQXlp+peedSn7CdxBaL30sgSnnY7UR5pJtqRsNyDMJgQojYkbnnza+6mcPwhc89p21cihj4QDUt7m7UWZUBPgFV4I4DHvpv9o/xB+eelE/HMiuP0o7vcKX05+zGZLiAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/22e33fe5ce979518-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/22e33fe5ce979518-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/22e33fe5ce979518-1600.webp"
+      },
+      {
+        "w": 2560,
+        "src": "assets/media-variants/22e33fe5ce979518-2560.webp"
+      }
+    ],
+    "size": 25390499,
+    "mtimeMs": 1777316362870
+  },
+  "assets/media/risc_v_comp_arch/lattice_fpga.png": {
+    "hash": "667c117a8f44c21a",
+    "width": 4032,
+    "height": 3024,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASoYABIAPu1qq08ppiOiMBgIATAdiWcAuwANbcXgSnucVaJ6U1jhAAD8f9ce5/alME7RmB7/KFbGEgE1jPgyqK+kua7Js11M4lRxZSsOH74PEr3CCg/YJ2uHa+AqXcO64GrdZccwAAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/667c117a8f44c21a-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/667c117a8f44c21a-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/667c117a8f44c21a-1600.webp"
+      },
+      {
+        "w": 2560,
+        "src": "assets/media-variants/667c117a8f44c21a-2560.webp"
+      }
+    ],
+    "size": 46388020,
+    "mtimeMs": 1777313847000
+  },
+  "assets/media/risc_v_comp_arch/lattice_fpga_back.png": {
+    "hash": "a968cd39a08dad5d",
+    "width": 4032,
+    "height": 3024,
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoYABIAPu1kqk2ppaQiMAgBMB2JZwC4qB4Gxnl6Yd8iVkk3dowAAPxZRzVWadCbYRXgjUW8X81MQSL1Xtb3GcE+UF5oeVRieoxOzkTmM2HNkXfbmYQ8UYNH8F5fkZ4+QAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/a968cd39a08dad5d-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/a968cd39a08dad5d-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "assets/media-variants/a968cd39a08dad5d-1600.webp"
+      },
+      {
+        "w": 2560,
+        "src": "assets/media-variants/a968cd39a08dad5d-2560.webp"
+      }
+    ],
+    "size": 11049993,
+    "mtimeMs": 1777313847560
+  },
+  "assets/media/vision_pipeline/click_select_ball_3d.jpg": {
+    "hash": "79a10f9b847f0f27",
+    "width": 1200,
+    "height": 560,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAwCdASoYAAsAPu1iqU2ppaOiMAgBMB2JZwAAUypj+AtKnS8mAAD+8N+v7c1FKjE6ATZgqI3UDbkVvAHO325QqNL07dcnnrJr49YaYcx9PHLdqSilRbA9mSkDEYybMXmTCNL7EkZbXIAA",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/79a10f9b847f0f27-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/79a10f9b847f0f27-960.webp"
+      }
+    ],
+    "size": 244730,
+    "mtimeMs": 1795467380770
+  },
+  "assets/media/vision_pipeline/click_select_box_3d.jpg": {
+    "hash": "dfa6369e5612bd03",
+    "width": 1200,
+    "height": 560,
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoYAAsAPu1iqU2ppaQiMAgBMB2JZQC7AB6yPzSQaXzHmR5AYAD+8N+yzAQELz+LoeHmfO+bJzUlnCvj5rNWY1yPCjHPeb7SeyEereNro2CGd/NrRCcLFyQK48xIidlsRsz9Uto7Iq4SdKmTVQ6GCMKH1oSdAkUsE9zqkqjMAAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/dfa6369e5612bd03-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/dfa6369e5612bd03-960.webp"
+      }
+    ],
+    "size": 262307,
+    "mtimeMs": 1795467380790
+  },
+  "assets/media/vision_pipeline/depth_residual_right_arm.png": {
+    "hash": "a489ec6676a45b16",
+    "width": 640,
+    "height": 480,
+    "lqip": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAwBQCdASoYABIAPu1srFEppaQiqAqpMB2JYgC7IP8qWQfAbUaTu05/lk3zD5eAjwGYAAD+q6bER+GJw2FH9db+99pqjykyxxpqAmMVVxDRde9F8QLYyDSI0t1uHudAeBlSke9Bu2BLOCL8ff6wf5pdBxqXt/GJVpiggpcAszduH9Wt5v8QqeQAmXk5n5a8nY1IvbSfPs6tXVLJ+Oo2JEwpNPrP+aWGMAfoFqLfMA9fJKUIWFCOWzUGy9Ri5VjzOAdVFVL1lLk4eI7pgpLsg6N9BeCAuS5Vp7fCQcAAAAA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/a489ec6676a45b16-480.webp"
+      }
+    ],
+    "size": 422016,
+    "mtimeMs": 1795467380800
+  },
+  "assets/media/vision_pipeline/depth_residual_static.png": {
+    "hash": "e68c8da61cf58f9b",
+    "width": 640,
+    "height": 480,
+    "lqip": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAwBQCdASoYABIAPu1qrlCppaQiqAqpMB2JYgC2Fd0YXXvVSWQz2COgoH8Ly59eHMJQAAD+wWNgdA4lODRZesnm/fa41qMsln9CuMhcZ9fMGineJD8fbr0XVd5X1EAB63jnWS3loWPJvimNLNxV0Em5swv3aLMcH7/Ez10APYwhVY6n8ux9yWPh+dxC3s7ud0cVdILByXWl1ir+oAgPheyKvbWEyCapMLaftX9b26g+ByXzej2C/xYUcPnJLkoe7kAODMFioAaPBzrbyD1cAA==",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/e68c8da61cf58f9b-480.webp"
+      }
+    ],
+    "size": 436943,
+    "mtimeMs": 1795467380820
+  },
+  "assets/media/vision_pipeline/fk_overlay_bimanual.jpg": {
+    "hash": "92946914638ff0b9",
+    "width": 1280,
+    "height": 720,
+    "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYwCo9B4kzm6LXjmnTuiKlBAAAP6+j4rdNwsmv/p3pkTpLy68mpSJlemSQ317nflUhEQeSVVfpfKZsIQdrrsuWuqQRQnAzkIci8kTdOAMkJeo7TLj4OgQ2Ps1wNTW6Uxdo7xA/y0du6lHQX8PvybvDcZGGiKcUfCyUnlkGNg0HROsG7OuYdUBas9HooSE2AAAAA==",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/92946914638ff0b9-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/92946914638ff0b9-960.webp"
+      }
+    ],
+    "size": 280420,
+    "mtimeMs": 1795467380840
+  },
+  "assets/media/vision_pipeline/fk_overlay_hand_guided.jpg": {
+    "hash": "b9260a3dd3f19916",
+    "width": 1280,
+    "height": 720,
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYwCdAYy8xs4G64UmYg6V6vXeb0AA/r6PitzK5SruqYY+9b0I2vY/cwnUWFuTHDVN9d0HUh0VUI0iROInYBR/SIgPGKaYCADIBMMoSjYsyX7satMy2vBje9Uwex6w/ONn/01R/93/tR/QDbSki7zsGHJkm1JStwREOfUUwTn94QTjPRuIQBhVYpympwAA",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/b9260a3dd3f19916-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/b9260a3dd3f19916-960.webp"
+      }
+    ],
+    "size": 274849,
+    "mtimeMs": 1795467380860
+  },
+  "assets/media/vision_pipeline/hand_eye_capture.jpg": {
+    "hash": "8b17023ffe376f20",
+    "width": 1280,
+    "height": 720,
+    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZQC7BagBnW+988e971PKnNJN3mAA/tvrUh0ElstoVbllyq4uEYn8zRewaYxiRputZMlBQpHXCHAA4EYrENtCLF7+A3qpmvKqLrjJf4S5TEgriKOCDmiBhvzqJ67RRPYySnNMMZhFPur0XmDkxVBbO4DzP7Iy7Mp4IWmUw1QlUwBS8RFsAA==",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/8b17023ffe376f20-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/8b17023ffe376f20-960.webp"
+      }
+    ],
+    "size": 279776,
+    "mtimeMs": 1795467380870
+  },
+  "assets/media/vision_pipeline/marker_identify.jpg": {
+    "hash": "1e943ea3fe9a0fb4",
+    "width": 1280,
+    "height": 720,
+    "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZgCdAd0Kt7+hvjT+ZsWd+rwVIADfgeUlxckSfINHNjD9+YtDaMalUHSzkrzXz4gMMutao946fggQCA9zJgB5ZtZnDyLyKhc6zIhkb4n/3JWR9r6EB0eU8886EwHHqCA0FaUd5mT7kbjwHDGVqCJ/z0P6h++xNqx9TVR6EmoesnVH2Fo/akA5yyivhMw51AA=",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/1e943ea3fe9a0fb4-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/1e943ea3fe9a0fb4-960.webp"
+      }
+    ],
+    "size": 262460,
+    "mtimeMs": 1795467380890
+  },
+  "assets/media/vision_pipeline/tracking_stress_suite.jpg": {
+    "hash": "1eadc262234be077",
+    "width": 1600,
+    "height": 268,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoYAAQAPu1iqk2ppaQiMAgBMB2JZACdEfwboAA4U4G2VubhgAD+QSxStmYEwxO/Loyj5xxxI+QK8kV03GPU+VP+6phH8JUoj0VfQaorcz3rOTP6VDMNfvFj4lSDdhR0kDgP13RkXUmLUZ21x6bMIdD2IiAAAA==",
+    "variants": [
+      {
+        "w": 480,
+        "src": "assets/media-variants/1eadc262234be077-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "assets/media-variants/1eadc262234be077-960.webp"
+      }
+    ],
+    "size": 194924,
+    "mtimeMs": 1795467380900
+  }
+}

@@ -59,6 +59,24 @@ export const CloseIcon = (p: IconProps) => (
   </Svg>
 );
 
+export const ChevronLeftIcon = (p: IconProps) => (
+  <Svg {...p} {...stroke}>
+    <path d="m15 18-6-6 6-6" />
+  </Svg>
+);
+
+export const ChevronRightIcon = (p: IconProps) => (
+  <Svg {...p} {...stroke}>
+    <path d="m9 18 6-6-6-6" />
+  </Svg>
+);
+
+export const ExpandIcon = (p: IconProps) => (
+  <Svg {...p} {...stroke}>
+    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+  </Svg>
+);
+
 export const ArrowUpIcon = (p: IconProps) => (
   <Svg {...p} {...stroke}>
     <path d="M12 19V5M5 12l7-7 7 7" />

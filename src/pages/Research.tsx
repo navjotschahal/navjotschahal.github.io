@@ -6,6 +6,7 @@ import { useContentFilter } from '../hooks/useContentFilter';
 import type { ResearchType } from '../types/research';
 import { resolveUrl } from '../utils/resolveUrl';
 import './PageCommon.css';
+import LinkedText from '../components/LinkedText';
 
 const MediaBlockComponent = lazy(() => import('../components/MediaBlock'));
 
@@ -68,12 +69,18 @@ const ResearchComponent: React.FC = () => {
                   <span className="card-year">{item.year}</span>
                 </div>
                 {item.badge && <span className="badge-highlight">{item.badge}</span>}
-                <p className="card-venue">{item.venue}</p>
+                <p className="card-venue">
+                  <LinkedText text={item.venue} />
+                </p>
                 <Authors authors={item.authors} />
-                <p className="card-desc">{item.description}</p>
+                <p className="card-desc">
+                  <LinkedText text={item.description} />
+                </p>
                 <details className="card-abstract">
                   <summary>Abstract</summary>
-                  <p>{item.abstract}</p>
+                  <p>
+                    <LinkedText text={item.abstract} />
+                  </p>
                 </details>
                 <div className="tag-list">
                   {item.tags.map((tag) => (

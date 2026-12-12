@@ -6,7 +6,9 @@ import PersonSchema from './components/PersonSchema';
 import ScrollManager from './components/ScrollManager';
 import { about, hasValue } from './data/content';
 import HomeComponent from './pages/Home';
-import { resolveUrl } from './utils/resolveUrl';
+import AdaptiveImage from './components/AdaptiveImage';
+import BackToTop from './components/BackToTop';
+import RouteTransition from './components/RouteTransition';
 import './App.css';
 
 // Route-level code splitting: keep the initial (Home) bundle small and load
@@ -18,7 +20,7 @@ const ResumeComponent = lazy(() => import('./pages/Resume'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const SearchDialog = lazy(() => import('./components/SearchDialog'));
 
-const background = hasValue(about.backgroundImage) ? resolveUrl(about.backgroundImage) : null;
+const background = hasValue(about.backgroundImage) ? about.backgroundImage : null;
 
 /** True while the user is typing somewhere, so "/" is a character, not a shortcut. */
 function isTyping(target: EventTarget | null): boolean {
@@ -59,24 +61,35 @@ const AppComponent: React.FC = () => {
             which repaints the whole background on every scroll frame. */}
         {background && (
           <>
-            <div className="app-bg" style={{ backgroundImage: `url("${background}")` }} />
+            <AdaptiveImage
+              src={background}
+              sizes="100vw"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              fetchPriority="low"
+              wrapperClassName="app-bg"
+            />
             <div className="app-bg-overlay" />
           </>
         )}
         <NavbarComponent onOpenSearch={openSearch} />
         <main id="main-content" tabIndex={-1}>
           <Suspense fallback={<div className="route-fallback">Loading…</div>}>
-            <Routes>
-              <Route path="/" element={<HomeComponent />} />
-              <Route path="/research" element={<ResearchComponent />} />
-              <Route path="/projects" element={<ProjectsComponent />} />
-              <Route path="/experience" element={<ExperienceComponent />} />
-              <Route path="/resume" element={<ResumeComponent />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <RouteTransition>
+              <Routes>
+                <Route path="/" element={<HomeComponent />} />
+                <Route path="/research" element={<ResearchComponent />} />
+                <Route path="/projects" element={<ProjectsComponent />} />
+                <Route path="/experience" element={<ExperienceComponent />} />
+                <Route path="/resume" element={<ResumeComponent />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </RouteTransition>
           </Suspense>
         </main>
         <Footer />
+        <BackToTop />
       </div>
       {searchOpen && (
         <Suspense fallback={null}>

@@ -80,7 +80,12 @@ const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => {
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === 'ArrowDown') {
+    // Handled explicitly: the native dialog's own Esc handling is not
+    // reliable here (e.g. Chrome may skip it for dialogs opened by a shortcut).
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      onClose();
+    } else if (event.key === 'ArrowDown') {
       event.preventDefault();
       setActive((i) => Math.min(i + 1, results.length - 1));
     } else if (event.key === 'ArrowUp') {
@@ -98,6 +103,10 @@ const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => {
       className="search-dialog"
       aria-label="Search the site"
       onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
       onClick={(event) => {
         // A click on the backdrop lands on the <dialog> element itself.
         if (event.target === dialogRef.current) onClose();
@@ -108,7 +117,12 @@ const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => {
           <SearchIcon size={18} />
           <input
             className="search-input"
-            type="search"
+            type="text"
+            role="combobox"
+            aria-expanded="true"
+            aria-autocomplete="list"
+            autoComplete="off"
+            spellCheck={false}
             placeholder="Search research, projects, experience…"
             value={query}
             autoFocus
@@ -119,7 +133,9 @@ const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => {
               setActive(0);
             }}
           />
-          <kbd>Esc</kbd>
+          <button type="button" className="search-esc" onClick={onClose} aria-label="Close search">
+            <kbd>Esc</kbd>
+          </button>
         </div>
         <ul id="search-results" className="search-results" role="listbox" aria-label="Results">
           {results.length === 0 && <li className="search-empty">No matches for “{query}”.</li>}

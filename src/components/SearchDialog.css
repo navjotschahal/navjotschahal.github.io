@@ -112,3 +112,10 @@
   font-size: 0.78rem;
   color: var(--text-faint);
 }
+
+.search-esc {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}

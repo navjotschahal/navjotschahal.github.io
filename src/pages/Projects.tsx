@@ -5,6 +5,7 @@ import { useContentFilter } from '../hooks/useContentFilter';
 import type { ProjectType } from '../types/project';
 import { resolveUrl } from '../utils/resolveUrl';
 import './PageCommon.css';
+import LinkedText from '../components/LinkedText';
 
 const MediaBlockComponent = lazy(() => import('../components/MediaBlock'));
 
@@ -63,7 +64,9 @@ const ProjectsComponent: React.FC = () => {
                   </span>
                 </div>
                 {item.badge && <span className="badge-highlight">{item.badge}</span>}
-                <p className="card-desc">{item.description}</p>
+                <p className="card-desc">
+                  <LinkedText text={item.description} />
+                </p>
                 {item.highlights.length > 0 && (
                   <ul className="card-highlights">
                     {item.highlights.map((h) => (

@@ -98,7 +98,7 @@ const ResumeComponent: React.FC = () => {
                 </div>
                 <span className="card-year">2024 – Jun 2026</span>
               </div>
-              <p className="card-desc">GPA: 3.49 / 4.0 · Focus: Robotics, Autonomous Systems, Machine Learning, Deep Neural Networks, Quantum Algorithms, FPGA & Embedded Systems.</p>
+              <p className="card-desc">GPA: 3.59 / 4.0 · Focus: Robotics, Autonomous Systems, Machine Learning, Deep Neural Networks, Quantum Algorithms, FPGA & Embedded Systems.</p>
             </div>
           </div>
           <div className="card edu-card">

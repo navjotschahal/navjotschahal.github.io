@@ -1,4 +1,4 @@
-import { about, hasValue } from '../data/content';
+import { about, hasValue, organizations } from '../data/content';
 
 const SITE_URL = 'https://navjotschahal.github.io/';
 
@@ -22,6 +22,13 @@ const PersonSchema: React.FC = () => {
       { '@type': 'CollegeOrUniversity', name: 'University of Pennsylvania' },
       { '@type': 'CollegeOrUniversity', name: 'Kurukshetra University' },
     ],
+    affiliation: organizations.map((org) => ({
+      '@type': 'ResearchOrganization',
+      name: org.name,
+      url: org.url,
+      description: org.description,
+      parentOrganization: org.parent ? { '@type': 'CollegeOrUniversity', name: org.parent } : undefined,
+    })),
     knowsAbout: about.interests,
     sameAs: about.social.map((s) => s.url).filter((url) => /^https?:\/\//.test(url)),
   };

@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { formatNewsDate, news } from '../data/content';
 import './NewsList.css';
+import LinkedText from './LinkedText';
 
 /** "News" feed of recent milestones, from src/data/news.json. */
 const NewsList: React.FC<{ limit?: number }> = ({ limit = 5 }) => {
@@ -13,7 +14,7 @@ const NewsList: React.FC<{ limit?: number }> = ({ limit = 5 }) => {
             {formatNewsDate(item.date)}
           </time>
           <p className="news-text">
-            {item.text}{' '}
+            <LinkedText text={item.text} />{' '}
             {item.link &&
               (item.link.startsWith('/') ? (
                 <Link to={item.link} className="news-link">

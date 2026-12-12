@@ -1,5 +1,4 @@
 import { about } from '../data/content';
-import { ArrowUpIcon } from './Icons';
 import SocialLinks from './SocialLinks';
 import './Footer.css';
 
@@ -17,17 +16,9 @@ const Footer: React.FC = () => (
           © {new Date().getFullYear()} {about.name}
         </p>
         <p className="footer-updated">Last updated {lastUpdated}</p>
+        <p className="footer-credit">Background: cryogenic system, Quantum Hardware Lab, UPenn</p>
       </div>
       <SocialLinks variant="compact" includeEmail />
-      <button
-        type="button"
-        className="icon-button footer-top"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label="Back to top"
-        title="Back to top"
-      >
-        <ArrowUpIcon size={18} />
-      </button>
     </div>
   </footer>
 );

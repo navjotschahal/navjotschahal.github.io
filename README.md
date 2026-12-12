@@ -67,6 +67,19 @@ is downscaled or recompressed.
   Safari plays the original; other browsers skip it (without downloading it)
   and play the MP4.
 - YouTube: use `"type": "youtube"` with the video URL; it loads only when clicked.
+
+**Adaptive loading.** `npm run media` (run automatically before `dev` and
+`build`) creates WebP versions at 480 / 960 / 1600 / 2560 px of every image the
+content references, plus a tiny blurred preview, in
+`public/assets/media-variants/` (generated, not committed) and records them
+in `src/data/media-manifest.json`. Pages show the preview instantly, then the
+browser loads the smallest version that is sharp on that screen, up to the
+original. The fullscreen viewer always loads the original. Nothing is
+generated for files that have not changed.
+
+**Caching.** `public/sw.js` (a service worker, production only) keeps images
+and build files after their first download. Originals are checked for
+changes at most once a day with a lightweight conditional request.
 - `public/og-image.jpg` is the link-preview image for LinkedIn / X / iMessage
   (those services reject very large files, so it is a 1200×1200 copy).
 
@@ -78,5 +91,8 @@ is downscaled or recompressed.
   (e.g. `/projects?tag=ROS2`), so filtered views can be shared.
 - BibTeX "Cite" on research entries; your name is bolded in author lists.
 - News feed, research interests, experience durations, printable resume.
+- Carousels with arrows, counter, scrollable thumbnail strip and a fullscreen
+  viewer (original resolution, click to zoom, arrow keys, Esc).
+- Page fade transitions, cards that rise into view, floating back-to-top.
 - Deep links to any card (`/projects#project-9`), a 404 page, per-page titles,
   skip link, keyboard-accessible menus and carousels, reduced-motion support.

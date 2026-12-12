@@ -29,11 +29,30 @@
   border: 1px solid var(--border);
 }
 
-.home-avatar img {
+.home-avatar-image {
+  width: 100%;
+  height: 100%;
+}
+
+.home-avatar-image > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
+}
+
+/* Keeps hero text crisp over the background photo. */
+:root[data-theme='dark'] .home-intro {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Buttons and chips have their own backgrounds; no shadow needed. */
+.home-intro .btn-primary,
+.home-intro .badge-highlight,
+.home-intro .home-interests li,
+.home-intro .social-link,
+.home-intro .resume-toggle-group {
+  text-shadow: none;
 }
 
 .home-intro {

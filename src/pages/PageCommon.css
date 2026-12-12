@@ -78,9 +78,6 @@
 }
 
 /* Briefly marks the card a search result or #link pointed to. */
-.flash-highlight {
-  animation: flashHighlight 1.6s ease-out;
-}
 
 @keyframes flashHighlight {
   0%,
@@ -343,4 +340,38 @@
   .card-body {
     padding: 1.1rem 1.1rem 1.2rem;
   }
+}
+
+/* Cards rise gently into view while scrolling. Pure CSS (scroll-driven
+   animations): browsers without support simply show the cards. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card,
+    .preview-card,
+    .highlight-card,
+    .home-feature,
+    .news-item {
+      animation: revealUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.flash-highlight,
+.card.flash-highlight {
+  animation: flashHighlight 1.6s ease-out;
+  animation-timeline: auto;
+  animation-range: normal;
 }

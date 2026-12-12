@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react';
 import { about, duration, experience, hasValue } from '../data/content';
 import './PageCommon.css';
 import './Experience.css';
+import LinkedText from '../components/LinkedText';
 
 const MediaBlockComponent = lazy(() => import('../components/MediaBlock'));
 
@@ -29,9 +30,11 @@ const ExperienceComponent: React.FC = () => (
                 <div className="card-header-row">
                   <div>
                     {item.badge && <span className="badge-highlight">{item.badge}</span>}
-                    <h2 className="card-title">{item.role}</h2>
+                    <h2 className="card-title">
+                      <LinkedText text={item.role} />
+                    </h2>
                     <p className="exp-company">
-                      {item.company}
+                      <LinkedText text={item.company} />
                       {hasValue(item.location) && <span className="exp-location"> — {item.location}</span>}
                     </p>
                   </div>
@@ -43,7 +46,9 @@ const ExperienceComponent: React.FC = () => (
                     <span className="exp-type">{item.type}</span>
                   </div>
                 </div>
-                <p className="card-desc">{item.description}</p>
+                <p className="card-desc">
+                  <LinkedText text={item.description} />
+                </p>
                 {item.highlights.length > 0 && (
                   <ul className="card-highlights">
                     {item.highlights.map((h) => (

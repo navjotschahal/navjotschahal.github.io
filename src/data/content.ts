@@ -5,11 +5,13 @@
 import aboutJson from './about.json';
 import experienceJson from './experience.json';
 import newsJson from './news.json';
+import organizationsJson from './organizations.json';
 import projectsJson from './projects.json';
 import researchJson from './research.json';
 import type { AboutType } from '../types/about';
 import type { ExperienceType } from '../types/experience';
 import type { NewsItemType } from '../types/news';
+import type { OrganizationType } from '../types/organization';
 import type { ProjectType } from '../types/project';
 import type { ResearchType } from '../types/research';
 
@@ -17,6 +19,7 @@ export const about = aboutJson as AboutType;
 export const research = researchJson as ResearchType[];
 export const projects = projectsJson as ProjectType[];
 export const experience = experienceJson as ExperienceType[];
+export const organizations = organizationsJson as OrganizationType[];
 export const news = [...(newsJson as NewsItemType[])].sort((a, b) => b.date.localeCompare(a.date));
 
 /**

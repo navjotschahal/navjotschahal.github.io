@@ -1,10 +1,10 @@
 /* ── Lazy-load placeholder (reserves carousel height, avoids layout shift) ── */
 .media-skeleton {
   width: 100%;
-  height: 280px;
+  height: 300px;
   background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface-3) 50%, var(--surface-2) 70%);
   background-size: 200% 100%;
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--radius) var(--radius) 0 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -14,11 +14,15 @@
 }
 
 @keyframes mediaSkeletonShimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
-/* ── Main Wrapper ── */
+/* ── Wrapper ── */
 .media-carousel-wrapper {
   width: 100%;
   background: var(--surface-2);
@@ -28,14 +32,28 @@
   flex-direction: column;
 }
 
-/* ── Main Swiper (Hero View) ── */
+.media-carousel-wrapper:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ── Main viewer ── */
+.media-viewer {
+  position: relative;
+}
+
 .main-swiper {
   width: 100%;
-  height: 280px; /* Adjust height as needed */
+  height: 300px;
   background: #000;
 }
 
-/* ── Media Content Wrapper ── */
+@media (min-width: 900px) {
+  .main-swiper,
+  .media-skeleton {
+    height: 360px;
+  }
+}
+
 .media-content {
   width: 100%;
   height: 100%;
@@ -44,46 +62,146 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #000; /* Fallback for videos/youtube */
+  background: #000;
 }
 
-/* ── The Blurred Background Layer ── */
-.media-image-blur {
+/* Blurred, dimmed fill behind letterboxed media, from the tiny placeholder
+   (no extra download). */
+.media-backdrop {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Fill the whole space */
-  filter: blur(20px) brightness(0.6); /* Blur it and dim it slightly */
-  transform: scale(1.2); /* Scale up to hide messy blurred edges */
+  inset: -10%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(24px) brightness(0.55) saturate(1.2);
   z-index: 0;
 }
 
-/* ── The Main Foreground Media ── */
-.media-image, .media-youtube, .media-video {
+.media-image-button {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: contain; /* Keep the whole image visible */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.media-image-wrap {
+  width: 100%;
+  height: 100%;
+  background: none !important;
+}
+
+.media-image-wrap::before {
+  display: none;
+}
+
+.media-image,
+.media-youtube,
+.media-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   border: none;
   position: relative;
-  z-index: 1; /* Keep it above the blur */
+  z-index: 1;
 }
 
-/* ── Live Photo Effect (Ken Burns) ── */
+/* ── Live photo effect (Ken Burns) on the active image only ── */
 @keyframes livePhoto {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.1); }
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
 }
 
-/* Only apply the animation to the ACTIVE slide so it resets properly.
-   Disabled when the user prefers reduced motion to avoid continuous
-   compositor work / scroll jank. `will-change` is scoped to the active
-   slide only so idle cards don't hold GPU layers. */
 @media (prefers-reduced-motion: no-preference) {
   .swiper-slide-active .live-photo-effect {
-    animation: livePhoto 6s ease-in-out infinite alternate;
+    animation: livePhoto 7s ease-in-out infinite alternate;
     will-change: transform;
+  }
+}
+
+/* ── Controls on the viewer ── */
+.media-nav,
+.media-expand {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.2s, opacity 0.2s, transform 0.2s;
+}
+
+.media-nav {
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  margin-top: -21px;
+  border-radius: 50%;
+}
+
+.media-nav.prev {
+  left: 12px;
+}
+
+.media-nav.next {
+  right: 12px;
+}
+
+.media-nav:hover,
+.media-expand:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.media-nav:active {
+  transform: scale(0.94);
+}
+
+.media-expand {
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.media-counter {
+  position: absolute;
+  z-index: 5;
+  left: 12px;
+  top: 12px;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* On mouse devices the controls appear on hover/focus; on touch they stay. */
+@media (hover: hover) {
+  .media-nav,
+  .media-expand {
+    opacity: 0.85;
+  }
+
+  .media-viewer:hover .media-nav,
+  .media-viewer:hover .media-expand,
+  .media-viewer:focus-within .media-nav {
+    opacity: 1;
   }
 }
 
@@ -104,7 +222,7 @@
   z-index: 1;
 }
 
-.media-youtube-play {
+.media-play-badge {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,79 +236,79 @@
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.media-youtube-poster:hover .media-youtube-play {
+.media-youtube-poster:hover .media-play-badge {
   background: rgba(220, 40, 40, 0.9);
   transform: scale(1.08);
 }
 
-/* Override Swiper Navigation Arrows to make them smaller/cleaner */
-.swiper-button-next, .swiper-button-prev {
-  background: rgba(0, 0, 0, 0.5);
-  padding: 24px 16px;
-  border-radius: 8px;
-  backdrop-filter: blur(4px);
-  transform: scale(0.6);
-  transition: background 0.3s ease;
-}
-
-.swiper-button-next:hover, .swiper-button-prev:hover {
-  background: rgba(0, 0, 0, 0.8);
-}
-
-/* ── Thumbnails Swiper (iPhone Style Strip) ── */
-.thumbs-swiper {
-  width: 100%;
-  padding: 12px 12px !important;
+/* ── Thumbnail strip ── */
+.media-strip {
+  position: relative;
+  display: flex;
+  align-items: center;
   background: var(--surface-2);
-  box-sizing: border-box;
 }
 
-/* Force Swiper slides to shrink to thumbnail size */
-.thumbs-swiper .swiper-slide {
-  width: 64px !important;
-  height: 64px !important;
-  opacity: 0.5;
-  transition: all 0.3s ease;
-  cursor: pointer;
+.media-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  /* Snap thumbnails to the padded edge, not the strip's border. */
+  scroll-padding-inline: 12px;
+  scrollbar-width: none;
+  flex: 1;
+}
+
+.media-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.media-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid transparent;
   border-radius: 8px;
   overflow: hidden;
-  border: 2px solid transparent;
-  position: relative;
+  background: var(--surface-3);
+  cursor: pointer;
+  opacity: 0.6;
+  scroll-snap-align: start;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
 }
 
-/* The active thumbnail */
-.thumbs-swiper .swiper-slide-thumb-active {
+.media-thumb:hover {
+  opacity: 0.9;
+}
+
+.media-thumb.active {
   opacity: 1;
   border-color: var(--accent);
-  transform: scale(1.05);
 }
 
-.thumbnail-item {
-  width: 100%;
-  height: 100%;
-  background: var(--surface-3);
-  position: relative;
-}
-
-.thumbnail-item img {
+.media-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .thumbnail-placeholder {
-  width: 100%;
-  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  width: 100%;
+  height: 100%;
+  color: var(--text-subtle);
   font-size: 11px;
-  font-weight: bold;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
-/* Play marker on video thumbnails. */
 .thumbnail-play {
   position: absolute;
   inset: 0;
@@ -201,6 +319,38 @@
   font-size: 14px;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
   pointer-events: none;
+}
+
+.strip-nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.strip-nav[hidden] {
+  display: none;
+}
+
+.strip-nav.prev {
+  left: 0;
+  background: linear-gradient(90deg, var(--surface-2) 55%, transparent);
+}
+
+.strip-nav.next {
+  right: 0;
+  background: linear-gradient(270deg, var(--surface-2) 55%, transparent);
+}
+
+.strip-nav:hover {
+  color: var(--accent);
 }
 
 /* Link shown when media cannot be embedded (PDFs, unrecognised URLs). */
@@ -217,10 +367,4 @@
 .media-fallback:hover {
   color: #fff;
   background: rgba(0, 0, 0, 0.8);
-}
-
-@media (min-width: 900px) {
-  .main-swiper {
-    height: 340px;
-  }
 }

@@ -1,5 +1,6 @@
 import { Suspense, lazy, useState } from 'react';
 import { Link } from 'react-router';
+import AdaptiveImage from '../components/AdaptiveImage';
 import { CheckIcon, CopyIcon, DownloadIcon } from '../components/Icons';
 import NewsList from '../components/NewsList';
 import SocialLinks from '../components/SocialLinks';
@@ -17,6 +18,7 @@ import { useCopy } from '../hooks/useCopy';
 import { resolveUrl } from '../utils/resolveUrl';
 import './PageCommon.css';
 import './Home.css';
+import LinkedText from '../components/LinkedText';
 
 // Defer Swiper (heavy) off the initial paint — the media showcases are below
 // the hero fold, so the carousel bundle loads after the page is interactive.
@@ -26,6 +28,8 @@ const FEATURED_MEDIA = 2;
 const PREVIEW_RESEARCH = 3;
 const PREVIEW_PROJECTS = 6;
 const PREVIEW_EXPERIENCE = 3;
+/** Featured carousels: full width on narrow screens, half the content column otherwise. */
+const FEATURE_MEDIA_SIZES = '(max-width: 900px) 100vw, 500px';
 
 const FOCUS_AREAS = [
   {
@@ -70,7 +74,14 @@ const HomeComponent: React.FC = () => {
       <section className="home-hero" aria-labelledby="home-name">
         <div className="home-avatar">
           {hasValue(about.avatar) ? (
-            <img src={resolveUrl(about.avatar)} alt={about.name} width={200} height={200} decoding="async" fetchPriority="high" />
+            <AdaptiveImage
+              src={about.avatar}
+              sizes="(max-width: 680px) 160px, 200px"
+              alt={about.name}
+              decoding="async"
+              fetchPriority="high"
+              wrapperClassName="home-avatar-image"
+            />
           ) : (
             <span>{initials(about.name)}</span>
           )}
@@ -88,7 +99,9 @@ const HomeComponent: React.FC = () => {
           <h1 id="home-name">{about.name}</h1>
           <p className="home-headline">{about.title}</p>
           <p className="home-tagline">{about.tagline}</p>
-          <p className="home-bio">{about.bio}</p>
+          <p className="home-bio">
+            <LinkedText text={about.bio} />
+          </p>
 
           {about.interests && about.interests.length > 0 && (
             <ul className="home-interests" aria-label="Research interests">
@@ -190,7 +203,9 @@ const HomeComponent: React.FC = () => {
               <h3>
                 <Link to={`/research#research-${item.id}`}>{item.title}</Link>
               </h3>
-              <p className="card-desc">{item.description}</p>
+              <p className="card-desc">
+                <LinkedText text={item.description} />
+              </p>
               <div className="tag-list">
                 {item.tags.slice(0, 5).map((tag) => (
                   <span key={tag} className="tag">
@@ -201,7 +216,7 @@ const HomeComponent: React.FC = () => {
             </div>
             <div className="home-feature-media">
               <Suspense fallback={<div className="media-skeleton" />}>
-                <MediaBlockComponent media={item.media} title={item.title} />
+                <MediaBlockComponent media={item.media} title={item.title} sizes={FEATURE_MEDIA_SIZES} />
               </Suspense>
             </div>
           </div>
@@ -253,7 +268,7 @@ const HomeComponent: React.FC = () => {
             </div>
             <div className="home-feature-media">
               <Suspense fallback={<div className="media-skeleton" />}>
-                <MediaBlockComponent media={project.media} title={project.title} />
+                <MediaBlockComponent media={project.media} title={project.title} sizes={FEATURE_MEDIA_SIZES} />
               </Suspense>
             </div>
           </div>
