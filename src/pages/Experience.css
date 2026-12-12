@@ -1,16 +1,18 @@
 .timeline {
   position: relative;
-  padding-left: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2rem;
 }
 
 .timeline::before {
   content: '';
   position: absolute;
   left: 0.6rem;
-  top: 0;
-  bottom: 0;
+  top: 0.5rem;
+  bottom: 0.5rem;
   width: 2px;
-  background: #222;
+  background: var(--border-strong);
 }
 
 .timeline-item {
@@ -20,24 +22,19 @@
 
 .timeline-dot {
   position: absolute;
-  left: -1.7rem;
-  top: 1.2rem;
-  width: 12px;
-  height: 12px;
+  left: -1.75rem;
+  top: 1.35rem;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: #7ee8fa;
-  border: 2px solid #0f0f0f;
+  background: var(--surface);
+  border: 3px solid var(--accent);
 }
 
-.exp-company {
-  font-size: 0.95rem;
-  color: #7ee8fa;
-  margin: 0.1rem 0 0.5rem;
-}
-
-.exp-location {
-  color: #888;
-  font-size: 0.9rem;
+/* Current roles get a filled dot. */
+.timeline-dot.current {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .exp-dates {
@@ -47,10 +44,24 @@
   gap: 0.25rem;
 }
 
-.exp-type {
+.exp-duration {
   font-size: 0.78rem;
-  padding: 0.2rem 0.5rem;
-  background: #1a3a4a;
-  color: #7ee8fa;
+  color: var(--text-faint);
+}
+
+.exp-type {
+  font-size: 0.76rem;
+  padding: 0.15rem 0.5rem;
+  background: var(--accent-soft);
+  color: var(--accent);
   border-radius: 4px;
+}
+
+@media (max-width: 560px) {
+  .exp-dates {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
 }

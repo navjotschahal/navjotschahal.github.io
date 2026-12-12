@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-01",
+    "text": "Started as a Robotics Research Engineer at the Figueroa GRASP Lab (UPenn), working on proprioceptive contact sensing for humanoid robots.",
+    "link": "/research"
+  },
+  {
+    "date": "2025-08",
+    "text": "Joined the Mod Lab (UPenn) as an RL Engineer, working on reinforcement learning for self-reconfiguring modular robots.",
+    "link": "/research"
+  },
+  {
+    "date": "2025-08",
+    "text": "Began quantum hardware research at the UPenn Quantum Hardware Lab and a teaching assistantship for ESE 5180 (IoT Wireless, Security & Scaling).",
+    "link": "/experience"
+  },
+  {
+    "date": "2025-05",
+    "text": "Led robotics for the Summer Mentorship Program (SMP) as Lead Robotics Engineer.",
+    "link": "/experience"
+  }
+]

@@ -1,0 +1,16 @@
+@media (prefers-reduced-motion: no-preference) {
+  .route-transition {
+    animation: routeEnter 0.32s ease-out both;
+  }
+}
+
+@keyframes routeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

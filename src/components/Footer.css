@@ -1,0 +1,40 @@
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.footer-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-meta {
+  margin-right: auto;
+}
+
+.footer-meta p {
+  margin: 0;
+}
+
+.footer-name {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-updated {
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}
+
+.footer-credit {
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  font-style: italic;
+}

@@ -1,0 +1,14 @@
+.org-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.org-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
