@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE projects\n               SET title = $1, description = $2, tags = $3, status = $4, year = $5,\n                   github_url = $6, live_url = $7, report_url = $8, highlights = $9,\n                   badge = $10, sort_order = $11, is_published = $12\n             WHERE id = $13\n            RETURNING id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "TextArray",
+        "Text",
+        "Int4",
+        "Text",
+        "Text",
+        "Text",
+        "TextArray",
+        "Text",
+        "Int4",
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "5807ed1f75e4a04123bf0e9005fcc78dfef99bad5bc44ffa110f040d312e47a7"
+}

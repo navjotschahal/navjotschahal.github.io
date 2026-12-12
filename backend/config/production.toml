@@ -1,0 +1,17 @@
+# Production on the OCI API VM (PORTFOLIO_PROFILE=production).
+# Required environment, from deploy/vm-api/.env:
+#   PORTFOLIO__DATABASE__URL
+#   PORTFOLIO__WEB__ADMIN_TOKEN_SHA256
+
+[server]
+host = "0.0.0.0"
+port = 8080
+
+[database]
+# The API VM has 1 GB RAM; Postgres allows 30 connections in total.
+max_connections = 8
+connect_retry_secs = 120
+
+[logging]
+format = "json"
+level = "info"

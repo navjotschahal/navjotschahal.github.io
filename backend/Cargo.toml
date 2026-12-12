@@ -1,0 +1,92 @@
+# Portfolio backend: a layered Cargo workspace, organised like a Maven
+# multi-module project.
+#
+#   portfolio-domain       entities, validation, repository traits (ports)
+#   portfolio-service      business services (application layer)
+#   portfolio-persistence  PostgreSQL repositories (SQLx adapters), migrations
+#   portfolio-web          REST controllers, DTOs, security, OpenAPI
+#   portfolio-server       bootstrap: configuration, wiring, HTTP server (binary)
+#   portfolio-cli          operations: migrate, import, token hashing (binary)
+#
+# Dependencies only point inward: web -> service -> domain <- persistence.
+
+[workspace]
+resolver = "3"
+members = [
+    "crates/portfolio-domain",
+    "crates/portfolio-service",
+    "crates/portfolio-persistence",
+    "crates/portfolio-web",
+    "crates/portfolio-server",
+    "crates/portfolio-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+license = "MIT"
+
+[workspace.dependencies]
+# Internal modules
+portfolio-domain = { path = "crates/portfolio-domain" }
+portfolio-service = { path = "crates/portfolio-service" }
+portfolio-persistence = { path = "crates/portfolio-persistence" }
+portfolio-web = { path = "crates/portfolio-web" }
+portfolio-server = { path = "crates/portfolio-server" }
+
+# Async runtime and HTTP
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "net", "signal", "time", "io-util"] }
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "query", "tokio", "tracing", "matched-path"] }
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["cors", "trace", "catch-panic", "request-id", "timeout", "limit", "set-header", "util"] }
+tower_governor = { version = "0.8.0", default-features = false, features = ["axum"] }
+http = "1.6"
+http-body-util = "0.1.5"
+
+# Persistence
+sqlx = { version = "0.9.1", default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls-ring", "macros", "migrate", "chrono", "json"] }
+
+# Serialization, API docs
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+utoipa = { version = "6.0.0", features = ["chrono", "axum_extras", "preserve_order"] }
+
+# Errors, config, observability
+thiserror = "2.0.21"
+anyhow = "1.0.105"
+async-trait = "0.1.92"
+config = { version = "0.15.27", default-features = false, features = ["toml"] }
+secrecy = { version = "0.10.3", features = ["serde"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json", "fmt"] }
+
+# Utilities
+chrono = { version = "0.4.46", default-features = false, features = ["std", "clock", "serde"] }
+clap = { version = "4.6.10", features = ["derive", "env"] }
+sha2 = "0.11.3"
+hex = "0.4.3"
+subtle = "2.6.1"
+rand = "0.9"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "warn"
+dbg_macro = "deny"
+todo = "deny"
+
+[profile.release]
+# Keep integer overflow checks in production: a panic beats silent wrap-around.
+overflow-checks = true
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "unwind"
+
+[profile.dev.package.sqlx-macros]
+opt-level = 3

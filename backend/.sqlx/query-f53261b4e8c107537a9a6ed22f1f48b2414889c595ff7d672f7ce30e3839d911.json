@@ -1,0 +1,204 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT e.id, e.role, e.organization, e.location, e.employment_type, e.start_date,\n                   e.end_date, e.description, e.highlights, e.technologies, e.badge,\n                   e.sort_order, e.is_published, e.created_at, e.updated_at,\n                   COALESCE((\n                       SELECT json_agg(json_build_object(\n                                  'kind', m.kind, 'url', m.url,\n                                  'posterUrl', m.poster_url, 'altText', m.alt_text)\n                              ORDER BY em.position)\n                       FROM experience_media em\n                       JOIN media_assets m ON m.id = em.media_id\n                       WHERE em.experience_id = e.id\n                   ), '[]'::json) AS \"media!: Json<Vec<MediaRow>>\"\n            FROM experience e\n            WHERE ($1::BOOLEAN OR e.is_published)\n              AND ($2::BIGINT IS NULL OR e.id = $2)\n            ORDER BY e.sort_order, e.id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "role",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "role"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "organization",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "organization"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "location",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "location"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "employment_type",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "employment_type"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "start_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "start_date"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "end_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "end_date"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "description",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "highlights",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "highlights"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "technologies",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "technologies"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "badge",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "badge"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "sort_order",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "sort_order"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "is_published",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "is_published"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "media!: Json<Vec<MediaRow>>",
+        "type_info": "Json",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "f53261b4e8c107537a9a6ed22f1f48b2414889c595ff7d672f7ce30e3839d911"
+}

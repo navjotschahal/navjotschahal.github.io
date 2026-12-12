@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO media_assets (kind, url, poster_url, alt_text)\n            VALUES ($1, $2, $3, $4)\n            ON CONFLICT (url) DO UPDATE\n                SET kind = EXCLUDED.kind,\n                    poster_url = EXCLUDED.poster_url,\n                    alt_text = EXCLUDED.alt_text\n            RETURNING id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_assets",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "6b1c08cedddb4dce5fc341c16f27981c430a020a8771af0ba2910eaa70ed20b8"
+}

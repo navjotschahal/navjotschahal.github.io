@@ -1,0 +1,204 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT r.id, r.title, r.description, r.abstract AS abstract_text, r.tags, r.year,\n                   r.venue, r.paper_url, r.code_url, r.authors, r.badge, r.sort_order,\n                   r.is_published, r.created_at, r.updated_at,\n                   COALESCE((\n                       SELECT json_agg(json_build_object(\n                                  'kind', m.kind, 'url', m.url,\n                                  'posterUrl', m.poster_url, 'altText', m.alt_text)\n                              ORDER BY rm.position)\n                       FROM research_media rm\n                       JOIN media_assets m ON m.id = rm.media_id\n                       WHERE rm.research_id = r.id\n                   ), '[]'::json) AS \"media!: Json<Vec<MediaRow>>\"\n            FROM research r\n            WHERE ($1::BOOLEAN OR r.is_published)\n              AND ($2::BIGINT IS NULL OR r.id = $2)\n            ORDER BY r.sort_order, r.id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "abstract_text",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "abstract"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "tags",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "tags"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "year",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "year"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "venue",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "venue"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "paper_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "paper_url"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "code_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "code_url"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "authors",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "authors"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "badge",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "badge"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "sort_order",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "sort_order"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "is_published",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "is_published"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "media!: Json<Vec<MediaRow>>",
+        "type_info": "Json",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "a9f84cfa09b20bffa2ff1805874e16edc8bdb8f89cb900b29beb0c0c8d406202"
+}

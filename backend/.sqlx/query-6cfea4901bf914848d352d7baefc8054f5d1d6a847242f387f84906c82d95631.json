@@ -1,0 +1,194 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO profile (id, full_name, headline, tagline, bio, avatar_url, email, phone,\n                                 location, resume_url, comprehensive_resume_url, background_image_url)\n            VALUES (1, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)\n            ON CONFLICT (id) DO UPDATE\n                SET full_name = EXCLUDED.full_name,\n                    headline = EXCLUDED.headline,\n                    tagline = EXCLUDED.tagline,\n                    bio = EXCLUDED.bio,\n                    avatar_url = EXCLUDED.avatar_url,\n                    email = EXCLUDED.email,\n                    phone = EXCLUDED.phone,\n                    location = EXCLUDED.location,\n                    resume_url = EXCLUDED.resume_url,\n                    comprehensive_resume_url = EXCLUDED.comprehensive_resume_url,\n                    background_image_url = EXCLUDED.background_image_url\n            RETURNING id, full_name, headline, tagline, bio, avatar_url, email, phone, location,\n                      resume_url, comprehensive_resume_url, background_image_url,\n                      created_at, updated_at\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "full_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "full_name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "headline",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "headline"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "tagline",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "tagline"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "bio",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "bio"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "avatar_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "avatar_url"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "email",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "phone",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "phone"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "location",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "location"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "resume_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "resume_url"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "comprehensive_resume_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "comprehensive_resume_url"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "background_image_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "background_image_url"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "profile",
+            "name": "updated_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "6cfea4901bf914848d352d7baefc8054f5d1d6a847242f387f84906c82d95631"
+}

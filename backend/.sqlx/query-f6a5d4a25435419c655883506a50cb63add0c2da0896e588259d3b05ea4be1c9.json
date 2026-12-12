@@ -1,0 +1,204 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT p.id, p.title, p.description, p.tags, p.status, p.year, p.github_url,\n                   p.live_url, p.report_url, p.highlights, p.badge, p.sort_order,\n                   p.is_published, p.created_at, p.updated_at,\n                   COALESCE((\n                       SELECT json_agg(json_build_object(\n                                  'kind', m.kind, 'url', m.url,\n                                  'posterUrl', m.poster_url, 'altText', m.alt_text)\n                              ORDER BY pm.position)\n                       FROM project_media pm\n                       JOIN media_assets m ON m.id = pm.media_id\n                       WHERE pm.project_id = p.id\n                   ), '[]'::json) AS \"media!: Json<Vec<MediaRow>>\"\n            FROM projects p\n            WHERE ($1::BOOLEAN OR p.is_published)\n              AND ($2::BIGINT IS NULL OR p.id = $2)\n            ORDER BY p.sort_order, p.id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "tags",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "tags"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "year",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "year"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "github_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "github_url"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "live_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "live_url"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "report_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "report_url"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "highlights",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "highlights"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "badge",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "badge"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "sort_order",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "sort_order"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "is_published",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "is_published"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "media!: Json<Vec<MediaRow>>",
+        "type_info": "Json",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "f6a5d4a25435419c655883506a50cb63add0c2da0896e588259d3b05ea4be1c9"
+}

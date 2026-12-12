@@ -1,0 +1,35 @@
+[package]
+name = "portfolio-server"
+description = "Bootstrap for the portfolio API: configuration, wiring and the HTTP server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "portfolio-server"
+path = "src/main.rs"
+
+[dependencies]
+portfolio-persistence.workspace = true
+portfolio-service.workspace = true
+portfolio-web.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+config.workspace = true
+serde.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+portfolio-domain.workspace = true
+http-body-util.workspace = true
+secrecy.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tower.workspace = true
+
+[lints]
+workspace = true

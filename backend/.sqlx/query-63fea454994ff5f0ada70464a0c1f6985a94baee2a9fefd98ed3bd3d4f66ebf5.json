@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            TRUNCATE research_media, project_media, experience_media, publications, documents,\n                     research, projects, experience, media_assets, profile_links, profile\n            RESTART IDENTITY\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "63fea454994ff5f0ada70464a0c1f6985a94baee2a9fefd98ed3bd3d4f66ebf5"
+}

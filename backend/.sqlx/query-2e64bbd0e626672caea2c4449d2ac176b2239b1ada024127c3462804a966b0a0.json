@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE experience\n               SET role = $1, organization = $2, location = $3, employment_type = $4,\n                   start_date = $5, end_date = $6, description = $7, highlights = $8,\n                   technologies = $9, badge = $10, sort_order = $11, is_published = $12\n             WHERE id = $13\n            RETURNING id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "experience",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Date",
+        "Date",
+        "Text",
+        "TextArray",
+        "TextArray",
+        "Text",
+        "Int4",
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "2e64bbd0e626672caea2c4449d2ac176b2239b1ada024127c3462804a966b0a0"
+}

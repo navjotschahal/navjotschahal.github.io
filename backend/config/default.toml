@@ -1,0 +1,32 @@
+# Base settings for every profile. Profile files (local.toml, production.toml)
+# and PORTFOLIO__SECTION__KEY environment variables override these.
+#
+# Secrets are never stored here:
+#   PORTFOLIO__DATABASE__URL            postgres://user:password@host:5432/db
+#   PORTFOLIO__WEB__ADMIN_TOKEN_SHA256  from `portfolio-cli token generate`
+
+[server]
+host = "0.0.0.0"
+port = 8080
+
+[database]
+max_connections = 10
+min_connections = 1
+acquire_timeout_secs = 5
+connect_retry_secs = 60
+run_migrations = true
+
+[web]
+cors_allowed_origins = ["https://navjotschahal.github.io"]
+request_timeout_secs = 10
+body_limit_bytes = 1048576
+public_cache_max_age_secs = 60
+
+[web.rate_limit]
+enabled = true
+replenish_interval_ms = 100   # 10 requests/second sustained per client IP
+burst = 30
+
+[logging]
+format = "json"
+level = "info"

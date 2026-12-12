@@ -1,0 +1,22 @@
+[package]
+name = "portfolio-persistence"
+description = "PostgreSQL repositories (SQLx) and schema migrations"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+portfolio-domain.workspace = true
+portfolio-service.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

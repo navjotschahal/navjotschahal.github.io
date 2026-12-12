@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE research\n               SET title = $1, description = $2, abstract = $3, tags = $4, year = $5,\n                   venue = $6, paper_url = $7, code_url = $8, authors = $9, badge = $10,\n                   sort_order = $11, is_published = $12\n             WHERE id = $13\n            RETURNING id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "research",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "TextArray",
+        "Int4",
+        "Text",
+        "Text",
+        "Text",
+        "TextArray",
+        "Text",
+        "Int4",
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "9ad48157bf381a592d129969f1e0bf6e7ca8d9b6ad83d48556ca2daba1ce9314"
+}

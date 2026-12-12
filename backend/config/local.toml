@@ -1,0 +1,24 @@
+# Local development (PORTFOLIO_PROFILE=local, the default).
+# Pairs with deploy/local/dev-db.sh, whose throwaway credentials are below.
+
+[server]
+host = "127.0.0.1"
+
+[database]
+url = "postgres://portfolio:portfolio@127.0.0.1:5432/portfolio"
+connect_retry_secs = 5
+
+[web]
+cors_allowed_origins = [
+    "https://navjotschahal.github.io",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+public_cache_max_age_secs = 0
+
+[web.rate_limit]
+enabled = false
+
+[logging]
+format = "pretty"
+level = "info,portfolio_web=debug,portfolio_service=debug,tower_http=info"
