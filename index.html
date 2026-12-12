@@ -4,6 +4,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/bloch_sphere_icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d10" />
+    <!--
+      Apply the saved (or system) light/dark theme before first paint, so the
+      page never flashes the wrong colors. Kept in sync by src/hooks/useTheme.ts.
+    -->
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          var saved = localStorage.getItem('theme');
+          theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <title>Navjot Singh Chahal — Robotics & Systems Software Engineer</title>
     <meta
       name="description"
@@ -20,7 +37,9 @@
       content="Robotics, high-performance computing, and ML systems engineer. Proprioceptive robot control, CUDA/OpenCL kernels, FPGA acceleration, SLAM, and quantum hardware."
     />
     <meta property="og:url" content="https://navjotschahal.github.io/" />
-    <meta property="og:image" content="https://navjotschahal.github.io/bloch_sphere_icon.svg" />
+    <meta property="og:image" content="https://navjotschahal.github.io/og-image.jpg" />
+    <meta property="og:image:alt" content="Navjot Singh Chahal" />
+    <meta property="og:site_name" content="Navjot Singh Chahal" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary" />
@@ -29,7 +48,7 @@
       name="twitter:description"
       content="Robotics, high-performance computing, and ML systems engineer. CUDA/OpenCL kernels, FPGA acceleration, SLAM, and quantum hardware."
     />
-    <meta name="twitter:image" content="https://navjotschahal.github.io/bloch_sphere_icon.svg" />
+    <meta name="twitter:image" content="https://navjotschahal.github.io/og-image.jpg" />
 
     <!--
       GitHub Pages SPA redirect decoder. The 404.html fallback encodes a
@@ -50,8 +69,8 @@
         }
       })(window.location);
     </script>
-    <script type="module" crossorigin src="/assets/index-CJ5tyCLV.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-0W0FVbHD.css">
+    <script type="module" crossorigin src="/assets/index--9NjPgfg.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-tJHP_FrJ.css">
   </head>
   <body>
     <div id="root"></div>
